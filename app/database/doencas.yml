@@ -1,0 +1,23 @@
+columns:
+  nome: string
+  cid:
+    type: string
+    nullable: true
+  casos_ativos: integer
+  notificacoes: integer
+  risco:
+    type: string
+    default: 'Baixo'
+
+seeds:
+  count: 8
+  truncate: true
+  data:
+    - { nome: 'Dengue',              cid: 'A90',  casos_ativos: 143, notificacoes: 287, risco: 'Alto'  }
+    - { nome: 'COVID-19',            cid: 'U07.1',casos_ativos: 31,  notificacoes: 68,  risco: 'Médio' }
+    - { nome: 'Influenza',           cid: 'J11',  casos_ativos: 89,  notificacoes: 156, risco: 'Médio' }
+    - { nome: 'Tuberculose',         cid: 'A15',  casos_ativos: 12,  notificacoes: 18,  risco: 'Baixo' }
+    - { nome: 'Leptospirose',        cid: 'A27',  casos_ativos: 4,   notificacoes: 9,   risco: 'Baixo' }
+    - { nome: 'Sarampo',             cid: 'B05',  casos_ativos: 0,   notificacoes: 2,   risco: 'Baixo' }
+    - { nome: 'Chikungunya',         cid: 'A92.0',casos_ativos: 27,  notificacoes: 54,  risco: 'Médio' }
+    - { nome: 'Leishmaniose Visceral',cid: 'B55.0',casos_ativos: 3,  notificacoes: 5,   risco: 'Baixo' }

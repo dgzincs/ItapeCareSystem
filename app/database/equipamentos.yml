@@ -1,0 +1,32 @@
+columns:
+  estabelecimento_id: integer
+  nome: string
+  tipo: string
+  quantidade: integer
+  em_uso: integer
+  sus:
+    type: boolean
+    default: true
+
+seeds:
+  count: 18
+  truncate: true
+  data:
+    - { estabelecimento_id: 2,  nome: 'Ultrassom Doppler Colorido',     tipo: 'Diagnóstico por Imagem', quantidade: 3, em_uso: 3, sus: true  }
+    - { estabelecimento_id: 2,  nome: 'Tomógrafo',                       tipo: 'Diagnóstico por Imagem', quantidade: 1, em_uso: 1, sus: true  }
+    - { estabelecimento_id: 2,  nome: 'Raio-X Digital',                  tipo: 'Diagnóstico por Imagem', quantidade: 2, em_uso: 2, sus: true  }
+    - { estabelecimento_id: 2,  nome: 'Eletrocardiógrafo',               tipo: 'Monitoramento',          quantidade: 5, em_uso: 4, sus: true  }
+    - { estabelecimento_id: 2,  nome: 'Ventilador Mecânico',             tipo: 'UTI',                    quantidade: 8, em_uso: 7, sus: true  }
+    - { estabelecimento_id: 2,  nome: 'Monitor Multiparâmetros',         tipo: 'Monitoramento',          quantidade: 20,em_uso: 17,sus: true  }
+    - { estabelecimento_id: 3,  nome: 'Ultrassom Doppler Colorido',     tipo: 'Diagnóstico por Imagem', quantidade: 3, em_uso: 3, sus: true  }
+    - { estabelecimento_id: 3,  nome: 'Densitômetro Ósseo',             tipo: 'Diagnóstico por Imagem', quantidade: 1, em_uso: 1, sus: true  }
+    - { estabelecimento_id: 3,  nome: 'Eletroencefalógrafo',             tipo: 'Neurologia',             quantidade: 2, em_uso: 1, sus: true  }
+    - { estabelecimento_id: 4,  nome: 'Desfibrilador',                   tipo: 'Emergência',             quantidade: 3, em_uso: 2, sus: true  }
+    - { estabelecimento_id: 4,  nome: 'Raio-X Portátil',                 tipo: 'Diagnóstico por Imagem', quantidade: 1, em_uso: 1, sus: true  }
+    - { estabelecimento_id: 1,  nome: 'Glicosímetro',                    tipo: 'Diagnóstico',            quantidade: 5, em_uso: 3, sus: true  }
+    - { estabelecimento_id: 1,  nome: 'Estetoscópio',                    tipo: 'Diagnóstico',            quantidade: 8, em_uso: 8, sus: true  }
+    - { estabelecimento_id: 5,  nome: 'Glicosímetro',                    tipo: 'Diagnóstico',            quantidade: 4, em_uso: 3, sus: true  }
+    - { estabelecimento_id: 7,  nome: 'Glicosímetro',                    tipo: 'Diagnóstico',            quantidade: 4, em_uso: 2, sus: true  }
+    - { estabelecimento_id: 8,  nome: 'Cadeira Odontológica',             tipo: 'Odontologia',            quantidade: 4, em_uso: 4, sus: true  }
+    - { estabelecimento_id: 8,  nome: 'Raio-X Periapical',               tipo: 'Odontologia',            quantidade: 2, em_uso: 2, sus: true  }
+    - { estabelecimento_id: 10, nome: 'Centrífuga Laboratorial',         tipo: 'Laboratório',            quantidade: 3, em_uso: 3, sus: true  }

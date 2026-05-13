@@ -1,0 +1,44 @@
+timestamps: true
+
+columns:
+  tipo: string
+  lat:
+    type: decimal
+    precision: 10
+    scale: 7
+  lng:
+    type: decimal
+    precision: 10
+    scale: 7
+  bairro:
+    type: string
+    nullable: true
+  data: date
+  status:
+    type: string
+    default: 'Ativo'
+
+seeds:
+  count: 20
+  truncate: true
+  data:
+    - { tipo: 'Dengue',    lat: -23.5920, lng: -48.0480, bairro: 'VILA NOVA ITAPETININGA', data: '2025-04-10', status: 'Ativo'    }
+    - { tipo: 'COVID-19',     lat: -23.5980, lng: -48.0420, bairro: 'CENTRO',                  data: '2025-04-12', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.6010, lng: -48.0500, bairro: 'JARDIM EUROPA',            data: '2025-04-15', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5890, lng: -48.0450, bairro: 'CENTRO',                  data: '2025-04-17', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5940, lng: -48.0390, bairro: 'VILA MUTTI',               data: '2025-04-18', status: 'Ativo'    }
+    - { tipo: 'Influenza', lat: -23.5960, lng: -48.0410, bairro: 'CENTRO',                   data: '2025-04-20', status: 'Ativo'    }
+    - { tipo: 'Dengue',   lat: -23.6030, lng: -48.0470, bairro: 'JARDIM ITAPETININGA',       data: '2025-04-22', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5870, lng: -48.0430, bairro: 'VILA NOVA ITAPETININGA',   data: '2025-04-25', status: 'Resolvido'}
+    - { tipo: 'COVID-19',     lat: -23.5950, lng: -48.0460, bairro: 'CENTRO',                  data: '2025-04-26', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5900, lng: -48.0510, bairro: 'JARDIM EUROPA',            data: '2025-04-28', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5970, lng: -48.0440, bairro: 'CENTRO',                  data: '2025-04-29', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5930, lng: -48.0470, bairro: 'VILA MUTTI',               data: '2025-04-30', status: 'Ativo'    }
+    - { tipo: 'Influenza', lat: -23.6000, lng: -48.0430, bairro: 'JARDIM ITAPETININGA',      data: '2025-05-01', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5850, lng: -48.0460, bairro: 'VILA NOVA ITAPETININGA',   data: '2025-05-02', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5910, lng: -48.0500, bairro: 'JARDIM EUROPA',            data: '2025-05-03', status: 'Ativo'    }
+    - { tipo: 'COVID-19',     lat: -23.5965, lng: -48.0455, bairro: 'CENTRO',                  data: '2025-05-04', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5985, lng: -48.0425, bairro: 'CENTRO',                  data: '2025-05-05', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.5925, lng: -48.0485, bairro: 'VILA MUTTI',               data: '2025-05-06', status: 'Ativo'    }
+    - { tipo: 'Influenza', lat: -23.5945, lng: -48.0415, bairro: 'CENTRO',                   data: '2025-05-07', status: 'Ativo'    }
+    - { tipo: 'Dengue',    lat: -23.6015, lng: -48.0465, bairro: 'JARDIM ITAPETININGA',      data: '2025-05-08', status: 'Ativo'    }

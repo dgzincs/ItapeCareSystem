@@ -1,0 +1,265 @@
+columns:
+  nome: string
+  cpf:
+    type: string
+    nullable: true
+  cartao_sus:
+    type: string
+    nullable: true
+  data_nascimento:
+    type: date
+    nullable: true
+  sexo:
+    type: string
+    nullable: true
+  bairro:
+    type: string
+    nullable: true
+  telefone:
+    type: string
+    nullable: true
+
+seeds:
+  count: 30
+  truncate: true
+  data:
+    -
+      nome: 'João Mendes da Silva'
+      cpf: '123.456.789-01'
+      cartao_sus: '700 0000 0000 001'
+      data_nascimento: '1985-03-15'
+      sexo: 'M'
+      bairro: 'VILA NOVA ITAPETININGA'
+      telefone: '(15) 99801-1234'
+    -
+      nome: 'Maria Aparecida Santos'
+      cpf: '234.567.890-12'
+      cartao_sus: '700 0000 0000 002'
+      data_nascimento: '1972-07-22'
+      sexo: 'F'
+      bairro: 'CENTRO'
+      telefone: '(15) 99802-2345'
+    -
+      nome: 'José Carlos Oliveira'
+      cpf: '345.678.901-23'
+      cartao_sus: '700 0000 0000 003'
+      data_nascimento: '1990-11-08'
+      sexo: 'M'
+      bairro: 'JARDIM EUROPA'
+      telefone: '(15) 99803-3456'
+    -
+      nome: 'Ana Lucia Ferreira'
+      cpf: '456.789.012-34'
+      cartao_sus: '700 0000 0000 004'
+      data_nascimento: '1968-05-30'
+      sexo: 'F'
+      bairro: 'JARDIM ITAPETININGA'
+      telefone: '(15) 99804-4567'
+    -
+      nome: 'Pedro Henrique Souza'
+      cpf: '567.890.123-45'
+      cartao_sus: '700 0000 0000 005'
+      data_nascimento: '2001-01-18'
+      sexo: 'M'
+      bairro: 'VILA MUTTI'
+      telefone: '(15) 99805-5678'
+    -
+      nome: 'Francisca Lima Costa'
+      cpf: '678.901.234-56'
+      cartao_sus: '700 0000 0000 006'
+      data_nascimento: '1955-09-12'
+      sexo: 'F'
+      bairro: 'CENTRO'
+      telefone: '(15) 99806-6789'
+    -
+      nome: 'Antonio Rocha Pereira'
+      cpf: '789.012.345-67'
+      cartao_sus: '700 0000 0000 007'
+      data_nascimento: '1978-04-25'
+      sexo: 'M'
+      bairro: 'VILA NOVA ITAPETININGA'
+      telefone: '(15) 99807-7890'
+    -
+      nome: 'Margarida Alves Torres'
+      cpf: '890.123.456-78'
+      cartao_sus: '700 0000 0000 008'
+      data_nascimento: '1993-12-03'
+      sexo: 'F'
+      bairro: 'JARDIM EUROPA'
+      telefone: '(15) 99808-8901'
+    -
+      nome: 'Raimundo Nonato Cruz'
+      cpf: '901.234.567-89'
+      cartao_sus: '700 0000 0000 009'
+      data_nascimento: '1962-06-17'
+      sexo: 'M'
+      bairro: 'CENTRO'
+      telefone: '(15) 99809-9012'
+    -
+      nome: 'Antonia Rodrigues Dias'
+      cpf: '012.345.678-90'
+      cartao_sus: '700 0000 0000 010'
+      data_nascimento: '1988-08-29'
+      sexo: 'F'
+      bairro: 'VILA MUTTI'
+      telefone: '(15) 99810-0123'
+    -
+      nome: 'Carlos Alberto Pinto'
+      cpf: '111.222.333-44'
+      cartao_sus: '700 0000 0000 011'
+      data_nascimento: '1975-02-14'
+      sexo: 'M'
+      bairro: 'JARDIM ITAPETININGA'
+      telefone: '(15) 99811-1234'
+    -
+      nome: 'Luzia Nascimento Mota'
+      cpf: '222.333.444-55'
+      cartao_sus: '700 0000 0000 012'
+      data_nascimento: '1949-10-07'
+      sexo: 'F'
+      bairro: 'CENTRO'
+      telefone: '(15) 99812-2345'
+    -
+      nome: 'Manoel Ribeiro Freitas'
+      cpf: '333.444.555-66'
+      cartao_sus: '700 0000 0000 013'
+      data_nascimento: '1983-03-21'
+      sexo: 'M'
+      bairro: 'VILA NOVA ITAPETININGA'
+      telefone: '(15) 99813-3456'
+    -
+      nome: 'Terezinha Barbosa Vieira'
+      cpf: '444.555.666-77'
+      cartao_sus: '700 0000 0000 014'
+      data_nascimento: '1960-07-11'
+      sexo: 'F'
+      bairro: 'JARDIM EUROPA'
+      telefone: '(15) 99814-4567'
+    -
+      nome: 'Daniel Araújo Lopes'
+      cpf: '555.666.777-88'
+      cartao_sus: '700 0000 0000 015'
+      data_nascimento: '1996-05-06'
+      sexo: 'M'
+      bairro: 'CENTRO'
+      telefone: '(15) 99815-5678'
+    -
+      nome: 'Conceição Nunes Monteiro'
+      cpf: '666.777.888-99'
+      cartao_sus: '700 0000 0000 016'
+      data_nascimento: '1970-12-19'
+      sexo: 'F'
+      bairro: 'VILA MUTTI'
+      telefone: '(15) 99816-6789'
+    -
+      nome: 'Benedito Carvalho Faria'
+      cpf: '777.888.999-00'
+      cartao_sus: '700 0000 0000 017'
+      data_nascimento: '1958-09-28'
+      sexo: 'M'
+      bairro: 'JARDIM ITAPETININGA'
+      telefone: '(15) 99817-7890'
+    -
+      nome: 'Iracema Pires Gonçalves'
+      cpf: '888.999.000-11'
+      cartao_sus: '700 0000 0000 018'
+      data_nascimento: '1992-04-02'
+      sexo: 'F'
+      bairro: 'CENTRO'
+      telefone: '(15) 99818-8901'
+    -
+      nome: 'Sebastião Moreira Campos'
+      cpf: '999.000.111-22'
+      cartao_sus: '700 0000 0000 019'
+      data_nascimento: '1980-01-25'
+      sexo: 'M'
+      bairro: 'VILA NOVA ITAPETININGA'
+      telefone: '(15) 99819-9012'
+    -
+      nome: 'Valdirene Silva Martins'
+      cpf: '000.111.222-33'
+      cartao_sus: '700 0000 0000 020'
+      data_nascimento: '1965-06-30'
+      sexo: 'F'
+      bairro: 'JARDIM EUROPA'
+      telefone: '(15) 99820-0123'
+    -
+      nome: 'Geraldo Fonseca Teixeira'
+      cpf: '111.333.555-77'
+      cartao_sus: '700 0000 0000 021'
+      data_nascimento: '1987-11-16'
+      sexo: 'M'
+      bairro: 'CENTRO'
+      telefone: '(15) 99821-1234'
+    -
+      nome: 'Rosilene Sousa Mendes'
+      cpf: '222.444.666-88'
+      cartao_sus: '700 0000 0000 022'
+      data_nascimento: '1973-08-04'
+      sexo: 'F'
+      bairro: 'VILA MUTTI'
+      telefone: '(15) 99822-2345'
+    -
+      nome: 'Adilson Castro Borges'
+      cpf: '333.555.777-99'
+      cartao_sus: '700 0000 0000 023'
+      data_nascimento: '1998-02-22'
+      sexo: 'M'
+      bairro: 'JARDIM ITAPETININGA'
+      telefone: '(15) 99823-3456'
+    -
+      nome: 'Nilza Ferreira Ramos'
+      cpf: '444.666.888-00'
+      cartao_sus: '700 0000 0000 024'
+      data_nascimento: '1952-04-13'
+      sexo: 'F'
+      bairro: 'CENTRO'
+      telefone: '(15) 99824-4567'
+    -
+      nome: 'Edson Pereira Lacerda'
+      cpf: '555.777.999-11'
+      cartao_sus: '700 0000 0000 025'
+      data_nascimento: '1991-09-07'
+      sexo: 'M'
+      bairro: 'VILA NOVA ITAPETININGA'
+      telefone: '(15) 99825-5678'
+    -
+      nome: 'Marilene Santos Azevedo'
+      cpf: '666.888.000-22'
+      cartao_sus: '700 0000 0000 026'
+      data_nascimento: '1967-03-18'
+      sexo: 'F'
+      bairro: 'JARDIM EUROPA'
+      telefone: '(15) 99826-6789'
+    -
+      nome: 'Valdir Almeida Xavier'
+      cpf: '777.999.111-33'
+      cartao_sus: '700 0000 0000 027'
+      data_nascimento: '1979-07-09'
+      sexo: 'M'
+      bairro: 'CENTRO'
+      telefone: '(15) 99827-7890'
+    -
+      nome: 'Rosângela Cunha Batista'
+      cpf: '888.000.222-44'
+      cartao_sus: '700 0000 0000 028'
+      data_nascimento: '1994-12-31'
+      sexo: 'F'
+      bairro: 'VILA MUTTI'
+      telefone: '(15) 99828-8901'
+    -
+      nome: 'Gilmar Medeiros Tavares'
+      cpf: '999.111.333-55'
+      cartao_sus: '700 0000 0000 029'
+      data_nascimento: '1956-05-23'
+      sexo: 'M'
+      bairro: 'JARDIM ITAPETININGA'
+      telefone: '(15) 99829-9012'
+    -
+      nome: 'Sônia Mara Correia'
+      cpf: '000.222.444-66'
+      cartao_sus: '700 0000 0000 030'
+      data_nascimento: '1984-10-10'
+      sexo: 'F'
+      bairro: 'CENTRO'
+      telefone: '(15) 99830-0123'

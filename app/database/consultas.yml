@@ -1,0 +1,67 @@
+columns:
+  paciente_id: integer
+  profissional_id: integer
+  estabelecimento_id: integer
+  data: datetime
+  especialidade: string
+  status:
+    type: string
+    default: 'Agendado'
+  observacoes:
+    type: text
+    nullable: true
+
+seeds:
+  count: 50
+  truncate: true
+  data:
+    - { paciente_id: 1,  profissional_id: 1,  estabelecimento_id: 1,  data: '2025-05-15 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 2,  profissional_id: 2,  estabelecimento_id: 1,  data: '2025-05-15 10:00:00', especialidade: 'Pediatria',        status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 3,  profissional_id: 3,  estabelecimento_id: 2,  data: '2025-05-16 08:30:00', especialidade: 'Cardiologia',      status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 4,  profissional_id: 6,  estabelecimento_id: 3,  data: '2025-05-16 09:30:00', especialidade: 'Ginecologia',      status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 5,  profissional_id: 8,  estabelecimento_id: 4,  data: '2025-05-16 14:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 6,  profissional_id: 4,  estabelecimento_id: 2,  data: '2025-05-17 11:00:00', especialidade: 'Ortopedia',        status: 'Pendente',    observacoes: ~ }
+    - { paciente_id: 7,  profissional_id: 5,  estabelecimento_id: 2,  data: '2025-05-17 13:00:00', especialidade: 'Neurologia',       status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 8,  profissional_id: 10, estabelecimento_id: 5,  data: '2025-05-18 08:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 9,  profissional_id: 12, estabelecimento_id: 6,  data: '2025-05-18 10:30:00', especialidade: 'Psiquiatria',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 10, profissional_id: 14, estabelecimento_id: 7,  data: '2025-05-19 09:00:00', especialidade: 'Clínica Geral',   status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 11, profissional_id: 1,  estabelecimento_id: 1,  data: '2025-05-19 11:00:00', especialidade: 'Clínica Geral',   status: 'Cancelado',   observacoes: 'Paciente não compareceu' }
+    - { paciente_id: 12, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-05-20 08:30:00', especialidade: 'Cardiologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 13, profissional_id: 7,  estabelecimento_id: 3,  data: '2025-05-20 10:00:00', especialidade: 'Dermatologia',     status: 'Pendente',    observacoes: ~ }
+    - { paciente_id: 14, profissional_id: 9,  estabelecimento_id: 4,  data: '2025-05-20 14:30:00', especialidade: 'Emergência',       status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 15, profissional_id: 11, estabelecimento_id: 5,  data: '2025-05-21 09:30:00', especialidade: 'Pediatria',        status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 16, profissional_id: 13, estabelecimento_id: 6,  data: '2025-05-21 11:30:00', especialidade: 'Psicologia',       status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 17, profissional_id: 15, estabelecimento_id: 7,  data: '2025-05-22 08:00:00', especialidade: 'Enfermagem',       status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 18, profissional_id: 16, estabelecimento_id: 8,  data: '2025-05-22 10:00:00', especialidade: 'Odontologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 19, profissional_id: 18, estabelecimento_id: 9,  data: '2025-05-22 14:00:00', especialidade: 'Clínica Geral',   status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 20, profissional_id: 6,  estabelecimento_id: 3,  data: '2025-05-23 09:00:00', especialidade: 'Ginecologia',      status: 'Pendente',    observacoes: ~ }
+    - { paciente_id: 21, profissional_id: 1,  estabelecimento_id: 1,  data: '2025-05-23 10:30:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 22, profissional_id: 4,  estabelecimento_id: 2,  data: '2025-05-23 13:00:00', especialidade: 'Ortopedia',        status: 'Cancelado',   observacoes: 'Remarcado para semana seguinte' }
+    - { paciente_id: 23, profissional_id: 5,  estabelecimento_id: 2,  data: '2025-05-26 08:30:00', especialidade: 'Neurologia',       status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 24, profissional_id: 2,  estabelecimento_id: 1,  data: '2025-05-26 11:00:00', especialidade: 'Pediatria',        status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 25, profissional_id: 7,  estabelecimento_id: 3,  data: '2025-05-26 14:30:00', especialidade: 'Dermatologia',     status: 'Pendente',    observacoes: ~ }
+    - { paciente_id: 26, profissional_id: 8,  estabelecimento_id: 4,  data: '2025-05-27 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 27, profissional_id: 12, estabelecimento_id: 6,  data: '2025-05-27 10:00:00', especialidade: 'Psiquiatria',      status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 28, profissional_id: 16, estabelecimento_id: 8,  data: '2025-05-27 13:30:00', especialidade: 'Odontologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 29, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-05-28 08:00:00', especialidade: 'Cardiologia',      status: 'Agendado',    observacoes: ~ }
+    - { paciente_id: 30, profissional_id: 10, estabelecimento_id: 5,  data: '2025-05-28 11:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 1,  profissional_id: 6,  estabelecimento_id: 3,  data: '2025-04-10 09:00:00', especialidade: 'Ginecologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 3,  profissional_id: 7,  estabelecimento_id: 3,  data: '2025-04-12 10:30:00', especialidade: 'Dermatologia',     status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 5,  profissional_id: 5,  estabelecimento_id: 2,  data: '2025-04-15 14:00:00', especialidade: 'Neurologia',       status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 7,  profissional_id: 2,  estabelecimento_id: 1,  data: '2025-04-18 08:30:00', especialidade: 'Pediatria',        status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 9,  profissional_id: 13, estabelecimento_id: 6,  data: '2025-04-20 11:00:00', especialidade: 'Psicologia',       status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 11, profissional_id: 4,  estabelecimento_id: 2,  data: '2025-04-22 09:30:00', especialidade: 'Ortopedia',        status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 13, profissional_id: 1,  estabelecimento_id: 1,  data: '2025-04-25 08:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 15, profissional_id: 9,  estabelecimento_id: 4,  data: '2025-04-28 14:30:00', especialidade: 'Emergência',       status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 17, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-03-05 08:30:00', especialidade: 'Cardiologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 19, profissional_id: 11, estabelecimento_id: 5,  data: '2025-03-10 10:00:00', especialidade: 'Pediatria',        status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 21, profissional_id: 14, estabelecimento_id: 7,  data: '2025-03-12 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 23, profissional_id: 6,  estabelecimento_id: 3,  data: '2025-03-15 11:30:00', especialidade: 'Ginecologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 25, profissional_id: 8,  estabelecimento_id: 4,  data: '2025-03-18 14:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 27, profissional_id: 12, estabelecimento_id: 6,  data: '2025-03-20 09:30:00', especialidade: 'Psiquiatria',      status: 'Cancelado',   observacoes: 'Reagendado' }
+    - { paciente_id: 29, profissional_id: 17, estabelecimento_id: 8,  data: '2025-03-22 10:30:00', especialidade: 'Odontologia',      status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 2,  profissional_id: 5,  estabelecimento_id: 2,  data: '2025-03-25 13:00:00', especialidade: 'Neurologia',       status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 4,  profissional_id: 1,  estabelecimento_id: 1,  data: '2025-03-28 08:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 6,  profissional_id: 7,  estabelecimento_id: 3,  data: '2025-04-02 14:30:00', especialidade: 'Dermatologia',     status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 8,  profissional_id: 10, estabelecimento_id: 5,  data: '2025-04-05 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
+    - { paciente_id: 10, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-04-08 11:00:00', especialidade: 'Cardiologia',      status: 'Confirmado',  observacoes: ~ }

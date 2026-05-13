@@ -4,6 +4,43 @@ $appPath = dirname(__DIR__);
 
 /*
 |--------------------------------------------------------------------------
+| Start PHP Session
+|--------------------------------------------------------------------------
+|
+| Start the native PHP session so $_SESSION is available throughout
+| the application for authentication data.
+|
+*/
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!function_exists('session')) {
+    /**
+     * Simple session helper — gets or sets values in $_SESSION.
+     */
+    function session(?string $key = null, mixed $value = null): mixed
+    {
+        if ($key === null) {
+            return new class {
+                public function get(string $k, mixed $default = null): mixed {
+                    return $_SESSION[$k] ?? $default;
+                }
+                public function set(string $k, mixed $v): void {
+                    $_SESSION[$k] = $v;
+                }
+                public function destroy(): void {
+                    $_SESSION = [];
+                    session_destroy();
+                }
+            };
+        }
+        return $_SESSION[$key] ?? null;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
 | Switch to root path
 |--------------------------------------------------------------------------
 |

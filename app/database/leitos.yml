@@ -1,0 +1,25 @@
+columns:
+  estabelecimento_id: integer
+  tipo: string
+  total: integer
+  ocupados: integer
+  sus:
+    type: boolean
+    default: true
+
+seeds:
+  count: 12
+  truncate: true
+  data:
+    - { estabelecimento_id: 2, tipo: 'Clínica Médica',     total: 80,  ocupados: 62, sus: true  }
+    - { estabelecimento_id: 2, tipo: 'Cirurgia',            total: 40,  ocupados: 28, sus: true  }
+    - { estabelecimento_id: 2, tipo: 'UTI Adulto',          total: 20,  ocupados: 18, sus: true  }
+    - { estabelecimento_id: 2, tipo: 'UTI Neonatal',        total: 10,  ocupados: 6,  sus: true  }
+    - { estabelecimento_id: 2, tipo: 'Pediatria',           total: 30,  ocupados: 19, sus: true  }
+    - { estabelecimento_id: 2, tipo: 'Obstetrícia',         total: 20,  ocupados: 14, sus: true  }
+    - { estabelecimento_id: 4, tipo: 'Observação Adulto',   total: 15,  ocupados: 11, sus: true  }
+    - { estabelecimento_id: 4, tipo: 'Observação Pediatria',total: 8,   ocupados: 4,  sus: true  }
+    - { estabelecimento_id: 6, tipo: 'Psiquiatria',         total: 20,  ocupados: 15, sus: true  }
+    - { estabelecimento_id: 1, tipo: 'Observação',          total: 5,   ocupados: 2,  sus: true  }
+    - { estabelecimento_id: 5, tipo: 'Observação',          total: 5,   ocupados: 3,  sus: true  }
+    - { estabelecimento_id: 7, tipo: 'Observação',          total: 5,   ocupados: 1,  sus: true  }

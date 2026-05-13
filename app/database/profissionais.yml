@@ -1,0 +1,160 @@
+columns:
+  estabelecimento_id:
+    type: integer
+    nullable: true
+  nome: string
+  cns:
+    type: string
+    nullable: true
+  especialidade: string
+  cbo:
+    type: string
+    nullable: true
+  ativo:
+    type: boolean
+    default: true
+
+seeds:
+  count: 20
+  truncate: true
+  data:
+    -
+      estabelecimento_id: 1
+      nome: 'Dr. Carlos Eduardo Mendes'
+      cns: '700123456789'
+      especialidade: 'Clínica Geral'
+      cbo: '225125'
+      ativo: true
+    -
+      estabelecimento_id: 1
+      nome: 'Dra. Ana Paula Ferreira'
+      cns: '700234567890'
+      especialidade: 'Pediatria'
+      cbo: '225133'
+      ativo: true
+    -
+      estabelecimento_id: 2
+      nome: 'Dr. Roberto Silva Santos'
+      cns: '700345678901'
+      especialidade: 'Cardiologia'
+      cbo: '225103'
+      ativo: true
+    -
+      estabelecimento_id: 2
+      nome: 'Dra. Márcia Oliveira Lima'
+      cns: '700456789012'
+      especialidade: 'Ortopedia'
+      cbo: '225155'
+      ativo: true
+    -
+      estabelecimento_id: 2
+      nome: 'Dr. Paulo Henrique Souza'
+      cns: '700567890123'
+      especialidade: 'Neurologia'
+      cbo: '225148'
+      ativo: true
+    -
+      estabelecimento_id: 3
+      nome: 'Dra. Fernanda Costa Alves'
+      cns: '700678901234'
+      especialidade: 'Ginecologia'
+      cbo: '225120'
+      ativo: true
+    -
+      estabelecimento_id: 3
+      nome: 'Dr. Marcos Vinícius Rocha'
+      cns: '700789012345'
+      especialidade: 'Dermatologia'
+      cbo: '225109'
+      ativo: true
+    -
+      estabelecimento_id: 4
+      nome: 'Dra. Juliana Martins Pereira'
+      cns: '700890123456'
+      especialidade: 'Clínica Geral'
+      cbo: '225125'
+      ativo: true
+    -
+      estabelecimento_id: 4
+      nome: 'Dr. Ricardo Almeida Neto'
+      cns: '700901234567'
+      especialidade: 'Medicina de Emergência'
+      cbo: '225170'
+      ativo: true
+    -
+      estabelecimento_id: 5
+      nome: 'Dra. Camila Rodrigues Torres'
+      cns: '701012345678'
+      especialidade: 'Clínica Geral'
+      cbo: '225125'
+      ativo: true
+    -
+      estabelecimento_id: 5
+      nome: 'Dr. André Luiz Campos'
+      cns: '701123456789'
+      especialidade: 'Pediatria'
+      cbo: '225133'
+      ativo: true
+    -
+      estabelecimento_id: 6
+      nome: 'Dra. Patrícia Moreira Dias'
+      cns: '701234567890'
+      especialidade: 'Psiquiatria'
+      cbo: '225160'
+      ativo: true
+    -
+      estabelecimento_id: 6
+      nome: 'Dr. Fábio Gonçalves Pinto'
+      cns: '701345678901'
+      especialidade: 'Psicologia'
+      cbo: '251510'
+      ativo: true
+    -
+      estabelecimento_id: 7
+      nome: 'Dra. Larissa Santos Cruz'
+      cns: '701456789012'
+      especialidade: 'Clínica Geral'
+      cbo: '225125'
+      ativo: true
+    -
+      estabelecimento_id: 7
+      nome: 'Dr. Thiago Barbosa Lima'
+      cns: '701567890123'
+      especialidade: 'Enfermagem'
+      cbo: '223505'
+      ativo: true
+    -
+      estabelecimento_id: 8
+      nome: 'Dra. Renata Carvalho Vieira'
+      cns: '701678901234'
+      especialidade: 'Odontologia'
+      cbo: '223208'
+      ativo: true
+    -
+      estabelecimento_id: 8
+      nome: 'Dr. Leandro Freitas Mota'
+      cns: '701789012345'
+      especialidade: 'Odontologia'
+      cbo: '223208'
+      ativo: true
+    -
+      estabelecimento_id: 9
+      nome: 'Dra. Simone Araújo Lopes'
+      cns: '701890123456'
+      especialidade: 'Clínica Geral'
+      cbo: '225125'
+      ativo: true
+    -
+      estabelecimento_id: 10
+      nome: 'Dr. Eduardo Pires Monteiro'
+      cns: '701901234567'
+      especialidade: 'Análises Clínicas'
+      cbo: '225180'
+      ativo: true
+    -
+      estabelecimento_id: 2
+      nome: 'Dra. Cristiane Nunes Faria'
+      cns: '702012345678'
+      especialidade: 'Oncologia'
+      cbo: '225152'
+      ativo: false

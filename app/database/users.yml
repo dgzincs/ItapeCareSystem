@@ -9,12 +9,20 @@ columns:
     type: timestamp
     nullable: true
   password: string
+  role:
+    type: string
+    default: 'gestor'
+  paciente_id:
+    type: integer
+    nullable: true
 
 seeds:
-  count: 5
+  count: 1
   truncate: true
   data:
-    name: '@faker.name'
-    email: '@faker.unique.safeEmail'
-    password: '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi' # password
+    name: 'Administrador ItapeCare'
+    email: 'admin@itapecare.gov.br'
+    password: '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
     email_verified_at: '@tick.format:YYYY-MM-DD HH:mm:ss'
+    role: 'gestor'
+    paciente_id: ~

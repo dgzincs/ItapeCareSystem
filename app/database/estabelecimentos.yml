@@ -1,0 +1,301 @@
+columns:
+  nome: string
+  cnes:
+    type: string
+    unique: true
+  cnpj:
+    type: string
+    nullable: true
+  nome_empresarial: string
+  personalidade:
+    type: string
+    default: 'JURÍDICA'
+  logradouro: string
+  numero: string
+  complemento:
+    type: string
+    nullable: true
+  bairro: string
+  cep: string
+  municipio:
+    type: string
+    default: 'ITAPETININGA'
+  codigo_ibge:
+    type: string
+    default: '352230'
+  uf:
+    type: string
+    default: 'SP'
+  telefone:
+    type: string
+    nullable: true
+  tipo_estabelecimento: string
+  subtipo_estabelecimento:
+    type: string
+    nullable: true
+  gestao:
+    type: string
+    default: 'MUNICIPAL'
+  dependencia:
+    type: string
+    nullable: true
+  numero_alvara:
+    type: string
+    nullable: true
+  orgao_expedidor:
+    type: string
+    nullable: true
+  data_expedicao_alvara:
+    type: date
+    nullable: true
+  horario_funcionamento:
+    type: text
+    nullable: true
+  atualizado_em:
+    type: timestamp
+    nullable: true
+
+seeds:
+  count: 10
+  truncate: true
+  data:
+    -
+      nome: 'UBS JOAQUIM CORREA DE LARA FILHO VILA NOVA ITAPETININGA'
+      cnes: '2052105'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA HEITOR CALAZANS LUZ MOURA'
+      numero: '281'
+      complemento: ~
+      bairro: 'VILA NOVA ITAPETININGA'
+      cep: '18203410'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3273-4675'
+      tipo_estabelecimento: 'CENTRO DE SAUDE/UNIDADE BASICA'
+      subtipo_estabelecimento: ~
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000304-1-4'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2009-09-15'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'HOSPITAL REGIONAL DE ITAPETININGA'
+      cnes: '2051990'
+      cnpj: '46.523.649/0001-09'
+      nome_empresarial: 'GOVERNO DO ESTADO DE SÃO PAULO'
+      personalidade: 'JURÍDICA'
+      logradouro: 'AVENIDA JOSE PIRES DE CAMPOS'
+      numero: '130'
+      complemento: ~
+      bairro: 'CENTRO'
+      cep: '18202000'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3272-9000'
+      tipo_estabelecimento: 'HOSPITAL GERAL'
+      subtipo_estabelecimento: ~
+      gestao: 'ESTADUAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000200-1-0'
+      orgao_expedidor: 'VISA'
+      data_expedicao_alvara: '2010-03-22'
+      horario_funcionamento: '24 horas'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'AME ITAPETININGA'
+      cnes: '6639658'
+      cnpj: '46.523.649/0002-00'
+      nome_empresarial: 'GOVERNO DO ESTADO DE SÃO PAULO'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA CORONEL JOSE SOARES DE CAMARGO'
+      numero: '50'
+      complemento: ~
+      bairro: 'CENTRO'
+      cep: '18200000'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3271-2000'
+      tipo_estabelecimento: 'AMBULATORIO DE ESPECIALIDADES'
+      subtipo_estabelecimento: 'AME'
+      gestao: 'ESTADUAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000150-1-1'
+      orgao_expedidor: 'VISA'
+      data_expedicao_alvara: '2012-06-10'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 19h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'UPA 24H ITAPETININGA'
+      cnes: '7043210'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'AVENIDA ARMANDO DE SALLES OLIVEIRA'
+      numero: '500'
+      complemento: ~
+      bairro: 'VILA NOVA'
+      cep: '18203100'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3273-1900'
+      tipo_estabelecimento: 'UNIDADE DE PRONTO ATENDIMENTO'
+      subtipo_estabelecimento: 'UPA 24H'
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000500-1-7'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2015-11-30'
+      horario_funcionamento: '24 horas'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'UBS JARDIM EUROPA'
+      cnes: '2052198'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA DAS CAMÉLIAS'
+      numero: '120'
+      complemento: ~
+      bairro: 'JARDIM EUROPA'
+      cep: '18207000'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3273-5100'
+      tipo_estabelecimento: 'CENTRO DE SAUDE/UNIDADE BASICA'
+      subtipo_estabelecimento: ~
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000320-1-2'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2011-04-18'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'CAPS ITAPETININGA'
+      cnes: '3502110'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA MARECHAL DEODORO'
+      numero: '800'
+      complemento: ~
+      bairro: 'CENTRO'
+      cep: '18200100'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3272-7800'
+      tipo_estabelecimento: 'CENTRO DE ATENCAO PSICOSSOCIAL'
+      subtipo_estabelecimento: 'CAPS II'
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000410-1-5'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2013-09-05'
+      horario_funcionamento: 'Segunda a Sexta: 08h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'UBS VILA MUTTI'
+      cnes: '2052260'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA PEDRO LEME DA SILVA'
+      numero: '45'
+      complemento: ~
+      bairro: 'VILA MUTTI'
+      cep: '18205080'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3273-6200'
+      tipo_estabelecimento: 'CENTRO DE SAUDE/UNIDADE BASICA'
+      subtipo_estabelecimento: ~
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000330-1-9'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2010-07-14'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'CENTRO DE ESPECIALIDADES ODONTOLÓGICAS'
+      cnes: '5012340'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'AVENIDA TIRADENTES'
+      numero: '1200'
+      complemento: 'SALA 2'
+      bairro: 'CENTRO'
+      cep: '18201000'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3272-3300'
+      tipo_estabelecimento: 'CENTRO DE ESPECIALIDADES ODONTOLOGICAS'
+      subtipo_estabelecimento: 'CEO'
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000460-1-3'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2016-02-20'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'UBS JARDIM ITAPETININGA'
+      cnes: '2052317'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA DAS ACÁCIAS'
+      numero: '300'
+      complemento: ~
+      bairro: 'JARDIM ITAPETININGA'
+      cep: '18209000'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3273-7400'
+      tipo_estabelecimento: 'CENTRO DE SAUDE/UNIDADE BASICA'
+      subtipo_estabelecimento: ~
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000340-1-6'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2011-08-25'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
+    -
+      nome: 'LABORATÓRIO MUNICIPAL DE ITAPETININGA'
+      cnes: '4021550'
+      cnpj: ~
+      nome_empresarial: 'PREFEITURA MUNICIPAL DE ITAPETININGA'
+      personalidade: 'JURÍDICA'
+      logradouro: 'RUA QUINZE DE NOVEMBRO'
+      numero: '390'
+      complemento: ~
+      bairro: 'CENTRO'
+      cep: '18200200'
+      municipio: 'ITAPETININGA'
+      codigo_ibge: '352230'
+      uf: 'SP'
+      telefone: '(15) 3272-4500'
+      tipo_estabelecimento: 'LABORATORIO DE SAUDE PUBLICA'
+      subtipo_estabelecimento: ~
+      gestao: 'MUNICIPAL'
+      dependencia: 'MANTIDA'
+      numero_alvara: '352230701-863-000480-1-8'
+      orgao_expedidor: 'SMS'
+      data_expedicao_alvara: '2014-05-12'
+      horario_funcionamento: 'Segunda a Sexta: 07h às 17h'
+      atualizado_em: '2025-01-10 08:00:00'
