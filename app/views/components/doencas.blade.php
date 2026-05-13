@@ -96,6 +96,7 @@
                         <div class="p-6">
                             <h3 class="text-base font-semibold text-neutral-800 mb-4">Editar Doença</h3>
                             <form method="POST" action="/doencas/{{ $d->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
                                 <div>
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
                                     <input type="text" name="nome" value="{{ $d->nome }}" required
@@ -186,6 +187,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/doencas/{{ $d->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -207,6 +209,7 @@
     <div class="p-6">
         <h3 class="text-base font-semibold text-neutral-800 mb-4">Nova Doença Notificável</h3>
         <form method="POST" action="/doencas/store" class="space-y-3">
+            {!! csrf_field() !!}
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
                 <input type="text" name="nome" required placeholder="Ex: Dengue"

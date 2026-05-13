@@ -1,0 +1,37 @@
+timestamps: false
+
+columns:
+  profissional_id:
+    type: integer
+    nullable: false
+  estabelecimento_id:
+    type: integer
+    nullable: false
+  ativo:
+    type: boolean
+    default: true
+
+seeds:
+  count: 20
+  truncate: true
+  data:
+    - { profissional_id: 1,  estabelecimento_id: 1, ativo: true  }  # Dr. Carlos Eduardo Mendes   → UBS JOAQUIM CORREA
+    - { profissional_id: 2,  estabelecimento_id: 1, ativo: true  }  # Dra. Ana Paula Ferreira      → UBS JOAQUIM CORREA
+    - { profissional_id: 3,  estabelecimento_id: 2, ativo: true  }  # Dr. Roberto Silva Santos     → HOSPITAL REGIONAL
+    - { profissional_id: 4,  estabelecimento_id: 2, ativo: true  }  # Dra. Márcia Oliveira Lima    → HOSPITAL REGIONAL
+    - { profissional_id: 5,  estabelecimento_id: 2, ativo: true  }  # Dr. Paulo Henrique Souza     → HOSPITAL REGIONAL
+    - { profissional_id: 6,  estabelecimento_id: 3, ativo: true  }  # Dra. Fernanda Costa Alves    → AME
+    - { profissional_id: 7,  estabelecimento_id: 3, ativo: true  }  # Dr. Marcos Vinícius Rocha    → AME
+    - { profissional_id: 8,  estabelecimento_id: 4, ativo: true  }  # Dra. Juliana Martins Pereira → UPA 24H
+    - { profissional_id: 9,  estabelecimento_id: 4, ativo: true  }  # Dr. Ricardo Almeida Neto     → UPA 24H
+    - { profissional_id: 10, estabelecimento_id: 5, ativo: true  }  # Dra. Camila Rodrigues Torres → UBS JARDIM EUROPA
+    - { profissional_id: 11, estabelecimento_id: 5, ativo: true  }  # Dr. André Luiz Campos        → UBS JARDIM EUROPA
+    - { profissional_id: 12, estabelecimento_id: 6, ativo: true  }  # Dra. Patrícia Moreira Dias   → CAPS
+    - { profissional_id: 13, estabelecimento_id: 7, ativo: true  }  # Dra. Larissa Santos Cruz     → UBS VILA MUTTI
+    - { profissional_id: 14, estabelecimento_id: 7, ativo: true  }  # Dr. Thiago Barbosa Lima      → UBS VILA MUTTI
+    - { profissional_id: 15, estabelecimento_id: 8, ativo: true  }  # Dra. Renata Carvalho Vieira  → CEO
+    - { profissional_id: 16, estabelecimento_id: 8, ativo: true  }  # Dr. Leandro Freitas Mota     → CEO
+    - { profissional_id: 17, estabelecimento_id: 9, ativo: true  }  # Dra. Simone Araújo Lopes     → UBS JARDIM ITAPETININGA
+    - { profissional_id: 18, estabelecimento_id: 1, ativo: true  }  # Dr. Eduardo Pires Monteiro   → UBS JOAQUIM CORREA
+    - { profissional_id: 19, estabelecimento_id: 2, ativo: false }  # Dra. Cristiane Nunes Faria   → HOSPITAL REGIONAL (inativa)
+    - { profissional_id: 20, estabelecimento_id: 3, ativo: true  }  # Dr. Bruno Alves Teixeira     → AME

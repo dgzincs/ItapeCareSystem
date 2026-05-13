@@ -244,6 +244,7 @@
 
                             <form method="POST" action="/consultas/{{ $c->id }}/update" class="space-y-3"
                                   id="form-validar-{{ $c->id }}">
+            {!! csrf_field() !!}
                                 <div>
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Status *</label>
                                     <select name="status" required id="sel-status-{{ $c->id }}"
@@ -291,6 +292,7 @@
                                 <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
                             </div>
                             <form method="POST" action="/consultas/{{ $c->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div class="col-span-2">
                                         <label class="block text-xs font-medium text-slate-600 mb-1">Paciente</label>
@@ -335,8 +337,11 @@
                                     </div>
                                     <div class="col-span-2">
                                         <label class="block text-xs font-medium text-slate-600 mb-1">Especialidade</label>
-                                        <input type="text" name="especialidade" value="{{ $c->especialidade }}"
-                                            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                                        <select name="especialidade" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                                            @foreach($especialidadesLista ?? [] as $esp)
+                                            <option value="{{ $esp->nome }}" {{ $c->especialidade === $esp->nome ? 'selected' : '' }}>{{ $esp->nome }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="col-span-2 {{ $c->status === 'Realizado' ? '' : 'hidden' }}"
                                         id="resultado-block-gest-{{ $c->id }}">
@@ -363,6 +368,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/consultas/{{ $c->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -391,6 +397,7 @@
             <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
         </div>
         <form method="POST" action="/consultas/store" class="space-y-3">
+            {!! csrf_field() !!}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="col-span-2">
                     <label class="block text-xs font-medium text-slate-600 mb-1">Paciente *</label>
@@ -433,8 +440,12 @@
                 </div>
                 <div class="col-span-2">
                     <label class="block text-xs font-medium text-slate-600 mb-1">Especialidade *</label>
-                    <input type="text" name="especialidade" required placeholder="Ex: Clínico Geral"
-                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                    <select name="especialidade" required class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                        <option value="">— Selecione —</option>
+                        @foreach($especialidadesLista ?? [] as $esp)
+                        <option value="{{ $esp->nome }}">{{ $esp->nome }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
             <div class="flex justify-end gap-3 pt-2">

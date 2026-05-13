@@ -110,6 +110,7 @@
                         <div class="p-6">
                             <h3 class="text-base font-semibold text-neutral-800 mb-4">Editar Leito</h3>
                             <form method="POST" action="/leitos/{{ $l->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
                                 <div>
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Estabelecimento</label>
                                     <select name="estabelecimento_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
@@ -157,6 +158,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/leitos/{{ $l->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -178,6 +180,7 @@
     <div class="p-6">
         <h3 class="text-base font-semibold text-neutral-800 mb-4">Novo Leito</h3>
         <form method="POST" action="/leitos/store" class="space-y-3">
+            {!! csrf_field() !!}
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Estabelecimento</label>
                 <select name="estabelecimento_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">

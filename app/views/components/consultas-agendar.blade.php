@@ -46,6 +46,7 @@
     {{-- Formulário --}}
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
         <form method="POST" action="/consultas/agendar" class="space-y-6" id="form-agendar">
+            {!! csrf_field() !!}
 
             {{-- Especialidade --}}
             <div>

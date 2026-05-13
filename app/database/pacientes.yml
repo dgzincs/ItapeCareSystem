@@ -18,6 +18,65 @@ columns:
   telefone:
     type: string
     nullable: true
+  tipo_sanguineo:
+    type: string
+    nullable: true
+  alergias:
+    type: text
+    nullable: true
+  medicamentos_uso:
+    type: text
+    nullable: true
+  observacoes:
+    type: text
+    nullable: true
+  plano_saude:
+    type: string
+    nullable: true
+  logradouro:
+    type: string
+    nullable: true
+  numero:
+    type: string
+    nullable: true
+  complemento:
+    type: string
+    nullable: true
+  municipio:
+    type: string
+    default: 'ITAPETININGA'
+    nullable: true
+  uf:
+    type: string
+    default: 'SP'
+    nullable: true
+  cep:
+    type: string
+    nullable: true
+  nome_emergencia:
+    type: string
+    nullable: true
+  telefone_emergencia:
+    type: string
+    nullable: true
+  rg:
+    type: string
+    nullable: true
+  rg_orgao:
+    type: string
+    nullable: true
+  rg_uf:
+    type: string
+    nullable: true
+  identidade_verificada:
+    type: boolean
+    default: false
+  identidade_verificada_por:
+    type: integer
+    nullable: true
+  identidade_verificada_em:
+    type: timestamp
+    nullable: true
 
 seeds:
   count: 30

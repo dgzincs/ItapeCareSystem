@@ -7,7 +7,7 @@
     $myProfId              = $_SESSION['profissional_id'] ?? null;
     $minhaPropria          = ($role === 'paciente' && (int)$myPacId === (int)$paciente->id);
     $podeEditar            = ($role === 'gestor' || $minhaPropria);
-    $podeClinicos          = in_array($role, ['gestor', 'medico']);
+    $podeClinicos          = $podeClinicos ?? in_array($role, ['gestor', 'medico']);
     $podeVerificar         = $podeClinicos; // médico ou gestor podem verificar identidade
     $identidadeVerificada  = !empty($paciente->identidade_verificada) && (int)$paciente->identidade_verificada === 1;
 @endphp
@@ -92,27 +92,6 @@
         <button onclick="document.getElementById('modal-verificar-identidade').showModal()"
             class="shrink-0 px-4 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium rounded-lg transition-colors">
             Verificar identidade
-        </button>
-    </div>
-    @endif
-
-    {{-- Barra de ação clínica — destaque para o médico --}}
-    @if($podeClinicos)
-    <div class="flex items-center justify-between px-5 py-3 rounded-xl bg-red-50 border border-red-100">
-        <div class="flex items-center gap-2 text-sm text-red-700">
-            <svg class="size-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
-            </svg>
-            <span>
-                <strong>Dados Clínicos</strong> —
-                tipo sanguíneo{{ $paciente->tipo_sanguineo ? ' (' . $paciente->tipo_sanguineo . ')' : ' não informado' }},
-                alergias{{ $paciente->alergias ? '' : ' não informadas' }},
-                medicamentos{{ $paciente->medicamentos_uso ? '' : ' não informados' }}
-            </span>
-        </div>
-        <button onclick="document.getElementById('modal-edit-clinico').showModal()"
-            class="shrink-0 px-4 py-1.5 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition-colors">
-            {{ ($paciente->alergias || $paciente->medicamentos_uso || $paciente->tipo_sanguineo) ? 'Editar' : 'Preencher' }}
         </button>
     </div>
     @endif
@@ -276,46 +255,136 @@
     </div>
     @endif
 
-    {{-- Dados Clínicos (visível para médico e gestor, editável por ambos) --}}
-    @if($podeClinicos || $paciente->alergias || $paciente->medicamentos_uso || $paciente->observacoes)
-    <div class="bg-white rounded-2xl border border-red-100 shadow-sm p-5">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                <svg class="size-4 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
-                </svg>
-                Informações Clínicas
-                <span class="text-xs font-normal text-slate-400 ml-1">— preenchido pelo médico</span>
-            </h2>
-            @if($podeClinicos)
-            <button onclick="document.getElementById('modal-edit-clinico').showModal()"
-                class="text-xs text-red-500 hover:underline flex items-center gap-1">
-                <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z" />
-                </svg>
-                Editar
-            </button>
+    {{-- Dados Clínicos — listas editáveis --}}
+    @if($podeClinicos || count($alergias) || count($medicamentos) || count($observacoes))
+    <div class="bg-white rounded-2xl border border-red-100 shadow-sm p-5 space-y-5">
+        <h2 class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+            <svg class="size-4 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            </svg>
+            Informações Clínicas
+            <span class="text-xs font-normal text-slate-400">— gerenciado pelo médico</span>
+        </h2>
+
+        @php
+            $secoes = [
+                ['tipo' => 'alergia',    'label' => 'Alergias',           'cor' => 'red',    'items' => $alergias],
+                ['tipo' => 'medicamento','label' => 'Medicamentos em uso', 'cor' => 'orange', 'items' => $medicamentos],
+                ['tipo' => 'observacao', 'label' => 'Observações',         'cor' => 'slate',  'items' => $observacoes],
+            ];
+        @endphp
+
+        @foreach($secoes as $sec)
+        <div>
+            <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-semibold text-{{ $sec['cor'] }}-500 uppercase tracking-wider">{{ $sec['label'] }}</p>
+                @if($podeClinicos)
+                <button onclick="document.getElementById('modal-add-{{ $sec['tipo'] }}').showModal()"
+                    class="inline-flex items-center gap-1 text-xs text-{{ $sec['cor'] }}-500 hover:underline">
+                    <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                    </svg>
+                    Adicionar
+                </button>
+                @endif
+            </div>
+
+            @if(count($sec['items']))
+            <ul class="space-y-1.5">
+                @foreach($sec['items'] as $item)
+                <li class="flex items-start justify-between gap-3 bg-{{ $sec['cor'] }}-50 border border-{{ $sec['cor'] }}-100 rounded-lg px-3 py-2 text-sm group">
+                    <div class="flex-1">
+                        <p class="text-slate-800">{{ $item->descricao }}</p>
+                        @if($item->prof_nome)
+                        <p class="text-[10px] text-slate-400 mt-0.5">{{ $item->prof_nome }} · {{ date('d/m/Y', strtotime($item->created_at)) }}</p>
+                        @endif
+                    </div>
+                    @if($podeClinicos)
+                    <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button onclick="document.getElementById('modal-edit-rc-{{ $item->id }}').showModal()"
+                            title="Editar"
+                            class="p-1 rounded text-slate-400 hover:text-{{ $sec['cor'] }}-600 hover:bg-white transition-colors">
+                            <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z"/>
+                            </svg>
+                        </button>
+                        <button onclick="document.getElementById('modal-del-rc-{{ $item->id }}').showModal()"
+                            title="Remover"
+                            class="p-1 rounded text-slate-400 hover:text-red-500 hover:bg-white transition-colors">
+                            <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    {{-- Modal editar item --}}
+                    <dialog id="modal-edit-rc-{{ $item->id }}" class="rounded-xl shadow-xl p-0 w-full max-w-sm">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-semibold text-neutral-800">Editar {{ $sec['label'] }}</h3>
+                                <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+                            </div>
+                            <form method="POST" action="/registros-clinicos/{{ $item->id }}/update">
+                                {!! csrf_field() !!}
+                                <textarea name="descricao" rows="3" required
+                                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 resize-none">{{ $item->descricao }}</textarea>
+                                <div class="flex justify-end gap-2 mt-3">
+                                    <button type="button" onclick="this.closest('dialog').close()"
+                                        class="px-3 py-1.5 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
+                                    <button type="submit"
+                                        class="px-3 py-1.5 text-sm font-medium text-white bg-[#1594df] hover:bg-[#1280c4] rounded-lg">Salvar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </dialog>
+
+                    {{-- Modal confirmar remoção --}}
+                    <dialog id="modal-del-rc-{{ $item->id }}" class="rounded-xl shadow-xl p-5 max-w-xs w-full">
+                        <p class="text-sm font-medium text-neutral-800 mb-1">Remover registro?</p>
+                        <p class="text-xs text-slate-400 mb-4 truncate">{{ $item->descricao }}</p>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="this.closest('dialog').close()"
+                                class="px-3 py-1.5 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
+                            <form method="POST" action="/registros-clinicos/{{ $item->id }}/delete">
+                                {!! csrf_field() !!}
+                                <button type="submit" class="px-3 py-1.5 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Remover</button>
+                            </form>
+                        </div>
+                    </dialog>
+                    @endif
+                </li>
+                @endforeach
+            </ul>
+            @else
+            <p class="text-xs text-slate-400 italic py-1">Nenhuma {{ strtolower($sec['label']) }} registrada.</p>
             @endif
         </div>
-        @if($paciente->alergias || $paciente->medicamentos_uso || $paciente->observacoes || $paciente->tipo_sanguineo)
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm">
-            <div>
-                <p class="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">Alergias</p>
-                <p class="text-slate-700 whitespace-pre-line">{{ $paciente->alergias ?: '—' }}</p>
+        @endforeach
+
+        {{-- Modais de adição --}}
+        @if($podeClinicos)
+        @foreach($secoes as $sec)
+        <dialog id="modal-add-{{ $sec['tipo'] }}" class="rounded-xl shadow-xl p-0 w-full max-w-sm">
+            <div class="p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-semibold text-neutral-800">Adicionar {{ $sec['label'] }}</h3>
+                    <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+                </div>
+                <form method="POST" action="/pacientes/{{ $paciente->id }}/registro-clinico">
+                    {!! csrf_field() !!}
+                    <input type="hidden" name="tipo" value="{{ $sec['tipo'] }}">
+                    <textarea name="descricao" rows="3" required placeholder="Descreva..."
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 resize-none"></textarea>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <button type="button" onclick="this.closest('dialog').close()"
+                            class="px-3 py-1.5 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
+                        <button type="submit"
+                            class="px-3 py-1.5 text-sm font-medium text-white bg-[#1594df] hover:bg-[#1280c4] rounded-lg">Adicionar</button>
+                    </div>
+                </form>
             </div>
-            <div>
-                <p class="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-1">Medicamentos em uso</p>
-                <p class="text-slate-700 whitespace-pre-line">{{ $paciente->medicamentos_uso ?: '—' }}</p>
-            </div>
-            <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Observações</p>
-                <p class="text-slate-700 whitespace-pre-line">{{ $paciente->observacoes ?: '—' }}</p>
-            </div>
-        </div>
-        @else
-        <p class="text-sm text-slate-400 italic">Nenhuma informação clínica registrada ainda.
-            @if($podeClinicos) Clique em <strong>Editar</strong> para preencher.@endif
-        </p>
+        </dialog>
+        @endforeach
         @endif
     </div>
     @endif
@@ -395,6 +464,7 @@
                 <p><span class="text-slate-400 text-xs">Data agendada:</span> {{ date('d/m/Y H:i', strtotime($c->data)) }}</p>
             </div>
             <form method="POST" action="/consultas/{{ $c->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
                 <input type="hidden" name="status" value="Realizado">
                 <input type="hidden" name="data" value="{{ date('Y-m-d\TH:i', strtotime($c->data)) }}">
                 <div>
@@ -453,6 +523,249 @@
         <p class="text-sm text-slate-400 py-4">Nenhum documento enviado.</p>
         @endforelse
     </div>
+
+    {{-- Evoluções Clínicas --}}
+    @if($podeClinicos || !empty($evolucoes))
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                <svg class="size-4 text-teal-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                </svg>
+                Evoluções Clínicas ({{ count($evolucoes) }})
+            </h2>
+            @if($podeEvolucao)
+            <button onclick="document.getElementById('modal-nova-evolucao').showModal()"
+                class="text-xs text-teal-600 hover:underline flex items-center gap-1">
+                <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+                Nova Evolução
+            </button>
+            @endif
+        </div>
+
+        @forelse($evolucoes as $evo)
+        @php $cur = $evo['current']; $root = $evo['root']; @endphp
+        <div class="border border-slate-100 rounded-xl mb-3 overflow-hidden">
+            {{-- Cabeçalho da evolução --}}
+            <div class="flex items-center justify-between px-4 py-2.5 bg-teal-50">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="font-medium text-teal-800">{{ $cur->profissional_nome ?? 'Sistema' }}</span>
+                    @if($cur->profissional_esp)
+                    <span class="text-xs text-teal-600 bg-teal-100 px-2 py-0.5 rounded-full">{{ $cur->profissional_esp }}</span>
+                    @endif
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs text-teal-600">{{ date('d/m/Y H:i', strtotime($cur->created_at)) }}</span>
+                    @if($evo['has_history'])
+                    <span class="text-xs text-slate-400">
+                        {{ count($evo['versoes']) }} edição(ões)
+                    </span>
+                    @endif
+                    @if($podeEvolucao)
+                    <button onclick="document.getElementById('modal-editar-evolucao-{{ $root->id }}').showModal()"
+                        class="text-xs text-teal-600 hover:underline">Editar</button>
+                    @endif
+                </div>
+            </div>
+
+            {{-- Conteúdo --}}
+            <div class="px-4 py-3 text-sm space-y-2">
+                @if($cur->tipo_sanguineo)
+                <div>
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tipo Sanguíneo</span>
+                    <p class="text-slate-800">{{ $cur->tipo_sanguineo }}</p>
+                </div>
+                @endif
+                @if($cur->alergias)
+                <div>
+                    <span class="text-xs font-semibold text-red-500 uppercase tracking-wide">Alergias</span>
+                    <p class="text-slate-800 whitespace-pre-line">{{ $cur->alergias }}</p>
+                </div>
+                @endif
+                @if($cur->medicamentos)
+                <div>
+                    <span class="text-xs font-semibold text-orange-500 uppercase tracking-wide">Medicamentos</span>
+                    <p class="text-slate-800 whitespace-pre-line">{{ $cur->medicamentos }}</p>
+                </div>
+                @endif
+                @if($cur->observacoes)
+                <div>
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Observações</span>
+                    <p class="text-slate-800 whitespace-pre-line">{{ $cur->observacoes }}</p>
+                </div>
+                @endif
+                @if(!$cur->tipo_sanguineo && !$cur->alergias && !$cur->medicamentos && !$cur->observacoes)
+                <p class="text-slate-400 italic">Nenhum dado registrado.</p>
+                @endif
+                @if($cur->documento_id)
+                <div class="pt-1">
+                    <a href="/documentos/{{ $cur->documento_id }}" target="_blank"
+                        class="inline-flex items-center gap-1 text-xs text-[#1594df] hover:underline">
+                        <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                        Ver documento vinculado
+                    </a>
+                </div>
+                @endif
+            </div>
+
+            {{-- Histórico de versões (colapsável) --}}
+            @if($evo['has_history'])
+            <details class="border-t border-slate-100">
+                <summary class="px-4 py-2 text-xs text-slate-400 cursor-pointer hover:bg-slate-50 transition-colors">
+                    Ver histórico de edições ({{ count($evo['versoes']) }})
+                </summary>
+                <div class="divide-y divide-slate-50">
+                    @foreach($evo['versoes'] as $i => $ver)
+                    @if($i > 0) {{-- pular versão mais recente (já exibida acima) --}}
+                    <div class="px-4 py-3 bg-slate-50 text-sm space-y-1">
+                        <p class="text-xs text-slate-400">
+                            {{ date('d/m/Y H:i', strtotime($ver->created_at)) }}
+                            · {{ $ver->criado_por_nome ?? 'Sistema' }}
+                        </p>
+                        @if($ver->alergias) <p><span class="text-xs text-slate-400">Alergias:</span> {{ $ver->alergias }}</p> @endif
+                        @if($ver->medicamentos) <p><span class="text-xs text-slate-400">Medicamentos:</span> {{ $ver->medicamentos }}</p> @endif
+                        @if($ver->observacoes) <p><span class="text-xs text-slate-400">Obs.:</span> {{ $ver->observacoes }}</p> @endif
+                    </div>
+                    @endif
+                    @endforeach
+                    {{-- Versão original --}}
+                    <div class="px-4 py-3 bg-slate-50 text-sm space-y-1">
+                        <p class="text-xs text-slate-400">
+                            {{ date('d/m/Y H:i', strtotime($root->created_at)) }}
+                            · {{ $root->criado_por_nome ?? 'Sistema' }}
+                            <span class="text-slate-300"> (original)</span>
+                        </p>
+                        @if($root->alergias) <p><span class="text-xs text-slate-400">Alergias:</span> {{ $root->alergias }}</p> @endif
+                        @if($root->medicamentos) <p><span class="text-xs text-slate-400">Medicamentos:</span> {{ $root->medicamentos }}</p> @endif
+                        @if($root->observacoes) <p><span class="text-xs text-slate-400">Obs.:</span> {{ $root->observacoes }}</p> @endif
+                    </div>
+                </div>
+            </details>
+            @endif
+        </div>
+        @empty
+        <p class="text-sm text-slate-400 py-4">Nenhuma evolução clínica registrada.</p>
+        @endforelse
+    </div>
+    @endif
+
+    {{-- Modal: Nova Evolução --}}
+    @if($podeEvolucao)
+    <dialog id="modal-nova-evolucao" class="rounded-2xl shadow-xl p-0 w-full max-w-lg">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-semibold text-neutral-800">Nova Evolução Clínica</h3>
+                <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+            </div>
+            <form method="POST" action="/pacientes/{{ $paciente->id }}/evolucao" class="space-y-3">
+                {!! csrf_field() !!}
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Tipo Sanguíneo</label>
+                        <select name="tipo_sanguineo" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300">
+                            <option value="">—</option>
+                            @foreach(['A+','A-','B+','B-','AB+','AB-','O+','O-'] as $ts)
+                            <option value="{{ $ts }}">{{ $ts }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Documento vinculado</label>
+                        <select name="documento_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300">
+                            <option value="">—</option>
+                            @foreach($documentos as $doc)
+                            <option value="{{ $doc->id }}">{{ $doc->nome_original ?? $doc->tipo }} · {{ date('d/m/Y', strtotime($doc->data_upload)) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Alergias</label>
+                    <textarea name="alergias" rows="2" placeholder="Alergias conhecidas..."
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-300"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Medicamentos em uso</label>
+                    <textarea name="medicamentos" rows="2" placeholder="Medicamentos em uso contínuo..."
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-300"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Observações clínicas</label>
+                    <textarea name="observacoes" rows="3" placeholder="Queixas, diagnósticos, conduta, encaminhamentos..."
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-300"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-1">
+                    <button type="button" onclick="this.closest('dialog').close()"
+                        class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
+                    <button type="submit"
+                        class="px-4 py-2 text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    {{-- Modais: Editar Evolução --}}
+    @foreach($evolucoes as $evo)
+    @php $cur = $evo['current']; $root = $evo['root']; @endphp
+    <dialog id="modal-editar-evolucao-{{ $root->id }}" class="rounded-2xl shadow-xl p-0 w-full max-w-lg">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-semibold text-neutral-800">Editar Evolução</h3>
+                <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Original: {{ date('d/m/Y H:i', strtotime($root->created_at)) }} · {{ $root->criado_por_nome ?? 'Sistema' }}. Editar cria uma nova versão sem apagar o histórico.</p>
+            <form method="POST" action="/evolucoes/{{ $cur->id }}/editar" class="space-y-3">
+                {!! csrf_field() !!}
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Tipo Sanguíneo</label>
+                        <select name="tipo_sanguineo" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300">
+                            <option value="">—</option>
+                            @foreach(['A+','A-','B+','B-','AB+','AB-','O+','O-'] as $ts)
+                            <option value="{{ $ts }}" {{ $cur->tipo_sanguineo === $ts ? 'selected' : '' }}>{{ $ts }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Documento vinculado</label>
+                        <select name="documento_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300">
+                            <option value="">—</option>
+                            @foreach($documentos as $doc)
+                            <option value="{{ $doc->id }}" {{ (int)$cur->documento_id === (int)$doc->id ? 'selected' : '' }}>{{ $doc->nome_original ?? $doc->tipo }} · {{ date('d/m/Y', strtotime($doc->data_upload)) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Alergias</label>
+                    <textarea name="alergias" rows="2"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-300">{{ $cur->alergias }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Medicamentos em uso</label>
+                    <textarea name="medicamentos" rows="2"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-300">{{ $cur->medicamentos }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Observações clínicas</label>
+                    <textarea name="observacoes" rows="3"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-teal-300">{{ $cur->observacoes }}</textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-1">
+                    <button type="button" onclick="this.closest('dialog').close()"
+                        class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
+                    <button type="submit"
+                        class="px-4 py-2 text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg">Salvar versão</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+    @endforeach
+    @endif
 
     {{-- Histórico de Alterações no Prontuário (gestor e médico) --}}
     @if($podeClinicos && !empty($historico))
@@ -517,6 +830,7 @@
             <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
         </div>
         <form method="POST" action="/pacientes/{{ $paciente->id }}/update" class="space-y-4">
+            {!! csrf_field() !!}
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="col-span-2">
@@ -526,8 +840,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">CPF</label>
-                    <input type="text" name="cpf" value="{{ $paciente->cpf }}" placeholder="000.000.000-00"
+                    @if($paciente->cpf)
+                    <p class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 text-sm text-slate-500 font-mono">{{ $paciente->cpf }} <span class="text-slate-300 text-xs ml-1">— imutável</span></p>
+                    @else
+                    <input type="text" name="cpf" value="" placeholder="000.000.000-00"
                         class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 cpf-mask">
+                    @endif
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Cartão SUS</label>
@@ -536,8 +854,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">RG</label>
-                    <input type="text" name="rg" value="{{ $paciente->rg }}" placeholder="00.000.000-0"
+                    @if($paciente->rg)
+                    <p class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 text-sm text-slate-500 font-mono">{{ $paciente->rg }} <span class="text-slate-300 text-xs ml-1">— imutável</span></p>
+                    @else
+                    <input type="text" name="rg" value="" placeholder="00.000.000-0"
                         class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 font-mono">
+                    @endif
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
@@ -553,8 +875,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Data de Nascimento</label>
-                    <input type="date" name="data_nascimento" value="{{ $paciente->data_nascimento }}"
+                    @if($paciente->data_nascimento)
+                    <p class="px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 text-sm text-slate-500">{{ date('d/m/Y', strtotime($paciente->data_nascimento)) }} <span class="text-slate-300 text-xs ml-1">— imutável</span></p>
+                    @else
+                    <input type="date" name="data_nascimento" value=""
                         class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                    @endif
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Sexo</label>
@@ -625,67 +951,11 @@
                 </div>
             </div>
 
-            {{-- Campos ocultos para não limpar dados clínicos no update --}}
-            <input type="hidden" name="tipo_sanguineo"   value="{{ $paciente->tipo_sanguineo }}">
-            <input type="hidden" name="alergias"         value="{{ $paciente->alergias }}">
-            <input type="hidden" name="medicamentos_uso" value="{{ $paciente->medicamentos_uso }}">
-            <input type="hidden" name="observacoes"      value="{{ $paciente->observacoes }}">
-
             <div class="flex justify-end gap-3 pt-2">
                 <button type="button" onclick="this.closest('dialog').close()"
                     class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                 <button type="submit"
                     class="px-4 py-2 text-sm font-medium text-white bg-[#1594df] hover:bg-[#1280c4] rounded-lg">Salvar</button>
-            </div>
-        </form>
-    </div>
-</dialog>
-@endif
-
-{{-- Modal: Dados Clínicos (médico + gestor) --}}
-@if($podeClinicos)
-<dialog id="modal-edit-clinico" class="rounded-2xl shadow-xl p-0 w-full max-w-md">
-    <div class="p-6 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between mb-1">
-            <h3 class="text-base font-semibold text-neutral-800">Dados Clínicos</h3>
-            <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
-        </div>
-        <p class="text-xs text-slate-400 mb-4">Informações registradas pelo médico. Não visíveis ao paciente para edição.</p>
-        <form method="POST" action="/pacientes/{{ $paciente->id }}/clinico" class="space-y-4">
-
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Tipo Sanguíneo</label>
-                <select name="tipo_sanguineo" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-200">
-                    <option value="">— Não informado —</option>
-                    @foreach(['A+','A-','B+','B-','AB+','AB-','O+','O-'] as $ts)
-                    <option value="{{ $ts }}" {{ $paciente->tipo_sanguineo === $ts ? 'selected' : '' }}>{{ $ts }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">
-                    Alergias
-                    <span class="text-red-400 font-normal ml-1">— registrado pelo médico</span>
-                </label>
-                <textarea name="alergias" rows="3" placeholder="Ex: Penicilina, AAS, Dipirona..."
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-200 resize-none">{{ $paciente->alergias }}</textarea>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Medicamentos em uso contínuo</label>
-                <textarea name="medicamentos_uso" rows="3" placeholder="Ex: Losartana 50mg, Metformina 850mg..."
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-200 resize-none">{{ $paciente->medicamentos_uso }}</textarea>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Observações clínicas</label>
-                <textarea name="observacoes" rows="3" placeholder="Comorbidades, histórico relevante, restrições..."
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-200 resize-none">{{ $paciente->observacoes }}</textarea>
-            </div>
-
-            <div class="flex justify-end gap-3 pt-2">
-                <button type="button" onclick="this.closest('dialog').close()"
-                    class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
-                <button type="submit"
-                    class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Salvar dados clínicos</button>
             </div>
         </form>
     </div>
@@ -720,6 +990,7 @@
         </div>
         <p class="text-xs text-slate-400 mb-4">Esta ação é registrada em log de auditoria com data/hora e identificação do profissional responsável.</p>
         <form method="POST" action="/pacientes/{{ $paciente->id }}/verificar-identidade">
+            {!! csrf_field() !!}
             <div class="flex justify-end gap-3">
                 <button type="button" onclick="this.closest('dialog').close()"
                     class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
@@ -741,21 +1012,13 @@
             <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
         </div>
         <form method="POST" action="/documentos/store" enctype="multipart/form-data" class="space-y-3">
+            {!! csrf_field() !!}
             <input type="hidden" name="paciente_id" value="{{ $paciente->id }}">
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Tipo de Documento</label>
                 <select name="tipo" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
                     @foreach(['Identidade','Exame','Receita','Laudo','Atestado','Encaminhamento','Outro'] as $tipo)
                     <option value="{{ $tipo }}">{{ $tipo }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Profissional</label>
-                <select name="profissional_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                    <option value="">— Nenhum —</option>
-                    @foreach($profissionaisLista as $pr)
-                    <option value="{{ $pr->id }}">{{ $pr->nome }} ({{ $pr->especialidade }})</option>
                     @endforeach
                 </select>
             </div>

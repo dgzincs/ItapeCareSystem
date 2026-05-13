@@ -45,6 +45,7 @@
         </div>
 
         <form action="/auth/register" method="POST" class="space-y-4" id="register-form">
+            {!! csrf_field() !!}
             <input type="hidden" name="role" id="input-role" value="{{ $role ?? 'paciente' }}">
 
             {{-- Nome --}}
@@ -70,23 +71,62 @@
                 <p id="cpf-msg" class="text-xs mt-1 hidden"></p>
             </div>
 
-            {{-- CRM (médico) --}}
-            <div id="crm-section" class="hidden">
-                <label class="block text-sm font-medium text-slate-700 mb-1.5">CRM</label>
-                <div class="flex gap-2">
-                    <input type="text" id="crm-numero" placeholder="123456" maxlength="6"
-                        class="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 focus:border-[#1594df] transition"
-                        oninput="this.value=this.value.replace(/\D/g,''); montarCrm()">
-                    <select id="crm-uf"
-                        class="w-24 px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 focus:border-[#1594df] transition"
-                        onchange="montarCrm()">
-                        @foreach(['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'] as $uf)
-                        <option value="{{ $uf }}" {{ $uf === 'SP' ? 'selected' : '' }}>{{ $uf }}</option>
-                        @endforeach
-                    </select>
-                    <input type="hidden" name="crm" id="crm-hidden" value="{{ $crm ?? '' }}">
+            {{-- CRM + especialidades + estabelecimentos (médico) --}}
+            <div id="crm-section" class="hidden space-y-4">
+                {{-- CRM --}}
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1.5">CRM</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="crm-numero" placeholder="123456" maxlength="6"
+                            class="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 focus:border-[#1594df] transition"
+                            oninput="this.value=this.value.replace(/\D/g,''); montarCrm()">
+                        <select id="crm-uf"
+                            class="w-24 px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 focus:border-[#1594df] transition"
+                            onchange="montarCrm()">
+                            @foreach(['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'] as $uf)
+                            <option value="{{ $uf }}" {{ $uf === 'SP' ? 'selected' : '' }}>{{ $uf }}</option>
+                            @endforeach
+                        </select>
+                        <input type="hidden" name="crm" id="crm-hidden" value="{{ $crm ?? '' }}">
+                    </div>
+                    <p id="crm-msg" class="text-xs mt-1 text-slate-400">Formato: número + estado (ex: 123456/SP)</p>
                 </div>
-                <p id="crm-msg" class="text-xs mt-1 text-slate-400">Formato: número + estado (ex: 123456/SP)</p>
+
+                {{-- Especialidades --}}
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1.5">
+                        Especialidades <span class="text-red-500">*</span>
+                    </label>
+                    <div class="border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-40 overflow-y-auto">
+                        @foreach($especialidades ?? [] as $esp)
+                        <label class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="checkbox" name="especialidades[]" value="{{ $esp->id }}"
+                                {{ in_array($esp->id, $old_especialidades ?? []) ? 'checked' : '' }}
+                                class="h-4 w-4 rounded border-slate-300 accent-[#1594df]">
+                            <span class="text-sm text-slate-700">{{ $esp->nome }}</span>
+                        </label>
+                        @endforeach
+                    </div>
+                    <p id="esp-msg" class="text-xs mt-1 hidden text-red-500">Selecione pelo menos uma especialidade.</p>
+                </div>
+
+                {{-- Estabelecimentos --}}
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1.5">
+                        Estabelecimentos de atuação <span class="text-red-500">*</span>
+                    </label>
+                    <div class="border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-40 overflow-y-auto">
+                        @foreach($estabelecimentos ?? [] as $est)
+                        <label class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="checkbox" name="estabelecimentos[]" value="{{ $est->id }}"
+                                {{ in_array($est->id, $old_estabelecimentos ?? []) ? 'checked' : '' }}
+                                class="h-4 w-4 rounded border-slate-300 accent-[#1594df]">
+                            <span class="text-sm text-slate-700">{{ $est->nome }}</span>
+                        </label>
+                        @endforeach
+                    </div>
+                    <p id="est-msg" class="text-xs mt-1 hidden text-red-500">Selecione pelo menos um estabelecimento.</p>
+                </div>
             </div>
 
             {{-- Campos extras do paciente --}}
@@ -285,6 +325,20 @@ document.getElementById('register-form').addEventListener('submit', function(e) 
         msg.textContent = 'Informe o número do CRM.';
         msg.className = 'text-xs mt-1 text-red-500';
         return;
+    }
+    if (role === 'medico') {
+        const espChecked = document.querySelectorAll('input[name="especialidades[]"]:checked').length > 0;
+        if (!espChecked) {
+            e.preventDefault();
+            document.getElementById('esp-msg').classList.remove('hidden');
+            return;
+        }
+        const estChecked = document.querySelectorAll('input[name="estabelecimentos[]"]:checked').length > 0;
+        if (!estChecked) {
+            e.preventDefault();
+            document.getElementById('est-msg').classList.remove('hidden');
+            return;
+        }
     }
 });
 

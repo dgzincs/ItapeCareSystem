@@ -118,6 +118,7 @@
                         <div class="p-6">
                             <h3 class="text-base font-semibold text-neutral-800 mb-4">Editar Estabelecimento</h3>
                             <form method="POST" action="/establishments/{{ $item->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div class="col-span-2">
                                         <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
@@ -225,6 +226,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/establishments/{{ $item->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -249,6 +251,7 @@
     <div class="p-6">
         <h3 class="text-base font-semibold text-neutral-800 mb-4">Novo Estabelecimento</h3>
         <form method="POST" action="/establishments/store" class="space-y-3">
+            {!! csrf_field() !!}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="col-span-2">
                     <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>

@@ -1,13 +1,21 @@
 columns:
   paciente_id: integer
-  profissional_id: integer
+  profissional_id:
+    type: integer
+    nullable: true
   estabelecimento_id: integer
   data: datetime
   especialidade: string
   status:
     type: string
     default: 'Agendado'
-  observacoes:
+  sintomas:
+    type: text
+    nullable: true
+  resultado:
+    type: text
+    nullable: true
+  realizado_em:
     type: text
     nullable: true
 
@@ -15,53 +23,66 @@ seeds:
   count: 50
   truncate: true
   data:
-    - { paciente_id: 1,  profissional_id: 1,  estabelecimento_id: 1,  data: '2025-05-15 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 2,  profissional_id: 2,  estabelecimento_id: 1,  data: '2025-05-15 10:00:00', especialidade: 'Pediatria',        status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 3,  profissional_id: 3,  estabelecimento_id: 2,  data: '2025-05-16 08:30:00', especialidade: 'Cardiologia',      status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 4,  profissional_id: 6,  estabelecimento_id: 3,  data: '2025-05-16 09:30:00', especialidade: 'Ginecologia',      status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 5,  profissional_id: 8,  estabelecimento_id: 4,  data: '2025-05-16 14:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 6,  profissional_id: 4,  estabelecimento_id: 2,  data: '2025-05-17 11:00:00', especialidade: 'Ortopedia',        status: 'Pendente',    observacoes: ~ }
-    - { paciente_id: 7,  profissional_id: 5,  estabelecimento_id: 2,  data: '2025-05-17 13:00:00', especialidade: 'Neurologia',       status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 8,  profissional_id: 10, estabelecimento_id: 5,  data: '2025-05-18 08:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 9,  profissional_id: 12, estabelecimento_id: 6,  data: '2025-05-18 10:30:00', especialidade: 'Psiquiatria',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 10, profissional_id: 14, estabelecimento_id: 7,  data: '2025-05-19 09:00:00', especialidade: 'Clínica Geral',   status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 11, profissional_id: 1,  estabelecimento_id: 1,  data: '2025-05-19 11:00:00', especialidade: 'Clínica Geral',   status: 'Cancelado',   observacoes: 'Paciente não compareceu' }
-    - { paciente_id: 12, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-05-20 08:30:00', especialidade: 'Cardiologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 13, profissional_id: 7,  estabelecimento_id: 3,  data: '2025-05-20 10:00:00', especialidade: 'Dermatologia',     status: 'Pendente',    observacoes: ~ }
-    - { paciente_id: 14, profissional_id: 9,  estabelecimento_id: 4,  data: '2025-05-20 14:30:00', especialidade: 'Emergência',       status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 15, profissional_id: 11, estabelecimento_id: 5,  data: '2025-05-21 09:30:00', especialidade: 'Pediatria',        status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 16, profissional_id: 13, estabelecimento_id: 6,  data: '2025-05-21 11:30:00', especialidade: 'Psicologia',       status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 17, profissional_id: 15, estabelecimento_id: 7,  data: '2025-05-22 08:00:00', especialidade: 'Enfermagem',       status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 18, profissional_id: 16, estabelecimento_id: 8,  data: '2025-05-22 10:00:00', especialidade: 'Odontologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 19, profissional_id: 18, estabelecimento_id: 9,  data: '2025-05-22 14:00:00', especialidade: 'Clínica Geral',   status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 20, profissional_id: 6,  estabelecimento_id: 3,  data: '2025-05-23 09:00:00', especialidade: 'Ginecologia',      status: 'Pendente',    observacoes: ~ }
-    - { paciente_id: 21, profissional_id: 1,  estabelecimento_id: 1,  data: '2025-05-23 10:30:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 22, profissional_id: 4,  estabelecimento_id: 2,  data: '2025-05-23 13:00:00', especialidade: 'Ortopedia',        status: 'Cancelado',   observacoes: 'Remarcado para semana seguinte' }
-    - { paciente_id: 23, profissional_id: 5,  estabelecimento_id: 2,  data: '2025-05-26 08:30:00', especialidade: 'Neurologia',       status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 24, profissional_id: 2,  estabelecimento_id: 1,  data: '2025-05-26 11:00:00', especialidade: 'Pediatria',        status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 25, profissional_id: 7,  estabelecimento_id: 3,  data: '2025-05-26 14:30:00', especialidade: 'Dermatologia',     status: 'Pendente',    observacoes: ~ }
-    - { paciente_id: 26, profissional_id: 8,  estabelecimento_id: 4,  data: '2025-05-27 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 27, profissional_id: 12, estabelecimento_id: 6,  data: '2025-05-27 10:00:00', especialidade: 'Psiquiatria',      status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 28, profissional_id: 16, estabelecimento_id: 8,  data: '2025-05-27 13:30:00', especialidade: 'Odontologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 29, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-05-28 08:00:00', especialidade: 'Cardiologia',      status: 'Agendado',    observacoes: ~ }
-    - { paciente_id: 30, profissional_id: 10, estabelecimento_id: 5,  data: '2025-05-28 11:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 1,  profissional_id: 6,  estabelecimento_id: 3,  data: '2025-04-10 09:00:00', especialidade: 'Ginecologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 3,  profissional_id: 7,  estabelecimento_id: 3,  data: '2025-04-12 10:30:00', especialidade: 'Dermatologia',     status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 5,  profissional_id: 5,  estabelecimento_id: 2,  data: '2025-04-15 14:00:00', especialidade: 'Neurologia',       status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 7,  profissional_id: 2,  estabelecimento_id: 1,  data: '2025-04-18 08:30:00', especialidade: 'Pediatria',        status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 9,  profissional_id: 13, estabelecimento_id: 6,  data: '2025-04-20 11:00:00', especialidade: 'Psicologia',       status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 11, profissional_id: 4,  estabelecimento_id: 2,  data: '2025-04-22 09:30:00', especialidade: 'Ortopedia',        status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 13, profissional_id: 1,  estabelecimento_id: 1,  data: '2025-04-25 08:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 15, profissional_id: 9,  estabelecimento_id: 4,  data: '2025-04-28 14:30:00', especialidade: 'Emergência',       status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 17, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-03-05 08:30:00', especialidade: 'Cardiologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 19, profissional_id: 11, estabelecimento_id: 5,  data: '2025-03-10 10:00:00', especialidade: 'Pediatria',        status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 21, profissional_id: 14, estabelecimento_id: 7,  data: '2025-03-12 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 23, profissional_id: 6,  estabelecimento_id: 3,  data: '2025-03-15 11:30:00', especialidade: 'Ginecologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 25, profissional_id: 8,  estabelecimento_id: 4,  data: '2025-03-18 14:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 27, profissional_id: 12, estabelecimento_id: 6,  data: '2025-03-20 09:30:00', especialidade: 'Psiquiatria',      status: 'Cancelado',   observacoes: 'Reagendado' }
-    - { paciente_id: 29, profissional_id: 17, estabelecimento_id: 8,  data: '2025-03-22 10:30:00', especialidade: 'Odontologia',      status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 2,  profissional_id: 5,  estabelecimento_id: 2,  data: '2025-03-25 13:00:00', especialidade: 'Neurologia',       status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 4,  profissional_id: 1,  estabelecimento_id: 1,  data: '2025-03-28 08:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 6,  profissional_id: 7,  estabelecimento_id: 3,  data: '2025-04-02 14:30:00', especialidade: 'Dermatologia',     status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 8,  profissional_id: 10, estabelecimento_id: 5,  data: '2025-04-05 09:00:00', especialidade: 'Clínica Geral',   status: 'Confirmado',  observacoes: ~ }
-    - { paciente_id: 10, profissional_id: 3,  estabelecimento_id: 2,  data: '2025-04-08 11:00:00', especialidade: 'Cardiologia',      status: 'Confirmado',  observacoes: ~ }
+    # Profissionais: 1=Clínica Geral/est1, 2=Pediatria/est1, 3=Cardiologia/est2,
+    #  4=Ortopedia/est2, 5=Neurologia/est2, 6=Ginecologia/est3, 7=Dermatologia/est3,
+    #  8=Clínica Geral/est4, 9=Emergência/est4, 10=Clínica Geral/est5, 11=Pediatria/est5,
+    #  12=Psiquiatria/est6, 13=Clínica Geral/est7, 14=Clínica Geral/est7,
+    #  15=Ortopedia/est8, 16=Cardiologia/est8, 17=Clínica Geral/est9, 18=Cardiologia/est1, 20=Neurologia/est3
+
+    # Realizadas (passado — com resultado)
+    - { paciente_id: 1,  profissional_id: 1,  estabelecimento_id: 1, data: '2025-03-10 09:00:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Febre, tosse seca',                resultado: 'Gripe viral. Prescrito antitérmico e repouso por 5 dias.',                     realizado_em: '2025-03-10 09:45:00' }
+    - { paciente_id: 2,  profissional_id: 2,  estabelecimento_id: 1, data: '2025-03-12 10:00:00', especialidade: 'Pediatria',               status: 'Realizado', sintomas: 'Febre alta, irritabilidade',        resultado: 'Otite média. Amoxicilina 250mg por 10 dias.',                                  realizado_em: '2025-03-12 10:40:00' }
+    - { paciente_id: 3,  profissional_id: 3,  estabelecimento_id: 2, data: '2025-03-15 08:30:00', especialidade: 'Cardiologia',             status: 'Realizado', sintomas: 'Dor no peito, falta de ar',        resultado: 'ECG dentro do normal. Orientação sobre estilo de vida.',                       realizado_em: '2025-03-15 09:20:00' }
+    - { paciente_id: 4,  profissional_id: 6,  estabelecimento_id: 3, data: '2025-03-18 09:30:00', especialidade: 'Ginecologia',             status: 'Realizado', sintomas: 'Dor pélvica crônica',              resultado: 'Ultrassonografia solicitada. Retorno em 30 dias.',                              realizado_em: '2025-03-18 10:15:00' }
+    - { paciente_id: 5,  profissional_id: 8,  estabelecimento_id: 4, data: '2025-03-20 14:00:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Dor de cabeça persistente, náusea', resultado: 'Enxaqueca tensional. Paracetamol + ibuprofeno conforme necessidade.',          realizado_em: '2025-03-20 14:50:00' }
+    - { paciente_id: 6,  profissional_id: 4,  estabelecimento_id: 2, data: '2025-03-22 11:00:00', especialidade: 'Ortopedia',               status: 'Realizado', sintomas: 'Dor no joelho, dificuldade de andar', resultado: 'Tendinite patelar. Fisioterapia indicada por 4 semanas.',                    realizado_em: '2025-03-22 11:50:00' }
+    - { paciente_id: 7,  profissional_id: 5,  estabelecimento_id: 2, data: '2025-03-25 13:00:00', especialidade: 'Neurologia',              status: 'Realizado', sintomas: 'Formigamento nas mãos, tontura',   resultado: 'Síndrome do túnel do carpo. Encaminhado para cirurgia.',                       realizado_em: '2025-03-25 13:50:00' }
+    - { paciente_id: 8,  profissional_id: 10, estabelecimento_id: 5, data: '2025-03-28 08:00:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Tosse com catarro, febre baixa',   resultado: 'Bronquite aguda. Antibiótico e expectorante prescritos.',                      realizado_em: '2025-03-28 08:45:00' }
+    - { paciente_id: 9,  profissional_id: 12, estabelecimento_id: 6, data: '2025-04-02 10:30:00', especialidade: 'Psiquiatria',             status: 'Realizado', sintomas: 'Insônia, ansiedade, irritabilidade', resultado: 'Transtorno de ansiedade generalizada. Fluoxetina 20mg + psicoterapia.',        realizado_em: '2025-04-02 11:20:00' }
+    - { paciente_id: 10, profissional_id: 14, estabelecimento_id: 7, data: '2025-04-05 09:00:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Cansaço excessivo, perda de peso', resultado: 'Exames de sangue solicitados. Retorno em 15 dias com resultados.',             realizado_em: '2025-04-05 09:40:00' }
+    - { paciente_id: 11, profissional_id: 1,  estabelecimento_id: 1, data: '2025-04-08 11:00:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Pressão alta, dor de cabeça',      resultado: 'HAS estágio 1. Losartana 50mg. Retorno em 60 dias.',                            realizado_em: '2025-04-08 11:45:00' }
+    - { paciente_id: 12, profissional_id: 3,  estabelecimento_id: 2, data: '2025-04-10 08:30:00', especialidade: 'Cardiologia',             status: 'Realizado', sintomas: 'Palpitações frequentes',           resultado: 'Holter realizado. Extrassístoles benignas. Acompanhamento mensal.',             realizado_em: '2025-04-10 09:30:00' }
+    - { paciente_id: 13, profissional_id: 7,  estabelecimento_id: 3, data: '2025-04-12 10:00:00', especialidade: 'Dermatologia',            status: 'Realizado', sintomas: 'Manchas na pele, coceira',         resultado: 'Psoríase leve. Creme de corticosteroide tópico.',                               realizado_em: '2025-04-12 10:50:00' }
+    - { paciente_id: 14, profissional_id: 9,  estabelecimento_id: 4, data: '2025-04-15 14:30:00', especialidade: 'Medicina de Emergência', status: 'Realizado', sintomas: 'Dor abdominal intensa, vômitos',   resultado: 'Cólica renal. Analgesia venosa + TACO. Alta com encaminhamento urologia.',     realizado_em: '2025-04-15 16:00:00' }
+    - { paciente_id: 15, profissional_id: 11, estabelecimento_id: 5, data: '2025-04-18 09:30:00', especialidade: 'Pediatria',               status: 'Realizado', sintomas: 'Diarreia, febre, vômitos',         resultado: 'Gastroenterite viral. Soro de reidratação oral. Retorno se piora.',             realizado_em: '2025-04-18 10:20:00' }
+    - { paciente_id: 16, profissional_id: 13, estabelecimento_id: 7, data: '2025-04-20 11:30:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Dor nas costas, dificuldade de movimentar', resultado: 'Lombalgia mecânica. AINE + repouso relativo.',                             realizado_em: '2025-04-20 12:10:00' }
+    - { paciente_id: 17, profissional_id: 15, estabelecimento_id: 8, data: '2025-04-22 08:00:00', especialidade: 'Ortopedia',               status: 'Realizado', sintomas: 'Dor no ombro, limitação de movimento', resultado: 'Tendinite do manguito rotador. Infiltração + fisioterapia.',                 realizado_em: '2025-04-22 08:55:00' }
+    - { paciente_id: 18, profissional_id: 16, estabelecimento_id: 8, data: '2025-04-25 10:00:00', especialidade: 'Cardiologia',             status: 'Realizado', sintomas: 'Cansaço ao subir escadas, falta de ar', resultado: 'Insuficiência cardíaca compensada. Ajuste de medicações.',                  realizado_em: '2025-04-25 10:50:00' }
+    - { paciente_id: 19, profissional_id: 17, estabelecimento_id: 9, data: '2025-04-28 14:00:00', especialidade: 'Clínica Geral',          status: 'Realizado', sintomas: 'Tosse persistente há 3 semanas',   resultado: 'IVAS. Nebulização com SF. Retorno se persistir.',                               realizado_em: '2025-04-28 14:40:00' }
+    - { paciente_id: 20, profissional_id: 6,  estabelecimento_id: 3, data: '2025-05-02 09:00:00', especialidade: 'Ginecologia',             status: 'Realizado', sintomas: 'Irregularidade menstrual',          resultado: 'SOP confirmada. Anticoncepcional oral. Retorno em 3 meses.',                   realizado_em: '2025-05-02 09:45:00' }
+
+    # Confirmadas (próximas)
+    - { paciente_id: 21, profissional_id: 1,  estabelecimento_id: 1, data: '2025-05-15 09:00:00', especialidade: 'Clínica Geral',          status: 'Confirmado', sintomas: 'Check-up anual',                   resultado: ~, realizado_em: ~ }
+    - { paciente_id: 22, profissional_id: 2,  estabelecimento_id: 1, data: '2025-05-15 10:00:00', especialidade: 'Pediatria',               status: 'Confirmado', sintomas: 'Febre há 2 dias',                   resultado: ~, realizado_em: ~ }
+    - { paciente_id: 23, profissional_id: 5,  estabelecimento_id: 2, data: '2025-05-16 08:30:00', especialidade: 'Neurologia',              status: 'Confirmado', sintomas: 'Cefaleia recorrente, enjoo',        resultado: ~, realizado_em: ~ }
+    - { paciente_id: 24, profissional_id: 18, estabelecimento_id: 1, data: '2025-05-16 09:30:00', especialidade: 'Cardiologia',             status: 'Confirmado', sintomas: 'Controle de hipertensão',           resultado: ~, realizado_em: ~ }
+    - { paciente_id: 25, profissional_id: 8,  estabelecimento_id: 4, data: '2025-05-16 14:00:00', especialidade: 'Clínica Geral',          status: 'Confirmado', sintomas: 'Renovação de receita',              resultado: ~, realizado_em: ~ }
+    - { paciente_id: 26, profissional_id: 4,  estabelecimento_id: 2, data: '2025-05-17 11:00:00', especialidade: 'Ortopedia',               status: 'Confirmado', sintomas: 'Revisão pós-cirúrgica',             resultado: ~, realizado_em: ~ }
+    - { paciente_id: 27, profissional_id: 12, estabelecimento_id: 6, data: '2025-05-18 10:30:00', especialidade: 'Psiquiatria',             status: 'Confirmado', sintomas: 'Acompanhamento mensal',              resultado: ~, realizado_em: ~ }
+    - { paciente_id: 28, profissional_id: 10, estabelecimento_id: 5, data: '2025-05-19 09:00:00', especialidade: 'Clínica Geral',          status: 'Confirmado', sintomas: 'Dor abdominal após refeições',      resultado: ~, realizado_em: ~ }
+
+    # Agendadas
+    - { paciente_id: 29, profissional_id: 7,  estabelecimento_id: 3, data: '2025-05-20 10:00:00', especialidade: 'Dermatologia',            status: 'Agendado',   sintomas: 'Acne severa',                       resultado: ~, realizado_em: ~ }
+    - { paciente_id: 30, profissional_id: 3,  estabelecimento_id: 2, data: '2025-05-21 08:30:00', especialidade: 'Cardiologia',             status: 'Agendado',   sintomas: 'Dor no peito ao esforço',           resultado: ~, realizado_em: ~ }
+    - { paciente_id: 1,  profissional_id: 6,  estabelecimento_id: 3, data: '2025-05-22 09:00:00', especialidade: 'Ginecologia',             status: 'Agendado',   sintomas: 'Pré-natal 1º trimestre',            resultado: ~, realizado_em: ~ }
+    - { paciente_id: 2,  profissional_id: 11, estabelecimento_id: 5, data: '2025-05-22 11:00:00', especialidade: 'Pediatria',               status: 'Agendado',   sintomas: 'Vacinação anual',                   resultado: ~, realizado_em: ~ }
+    - { paciente_id: 3,  profissional_id: 15, estabelecimento_id: 8, data: '2025-05-23 08:00:00', especialidade: 'Ortopedia',               status: 'Agendado',   sintomas: 'Dor no quadril',                    resultado: ~, realizado_em: ~ }
+    - { paciente_id: 4,  profissional_id: 20, estabelecimento_id: 3, data: '2025-05-23 10:00:00', especialidade: 'Neurologia',              status: 'Agendado',   sintomas: 'Enxaqueca com aura',                resultado: ~, realizado_em: ~ }
+    - { paciente_id: 5,  profissional_id: 13, estabelecimento_id: 7, data: '2025-05-26 09:30:00', especialidade: 'Clínica Geral',          status: 'Agendado',   sintomas: 'Check-up pré-operatório',           resultado: ~, realizado_em: ~ }
+    - { paciente_id: 6,  profissional_id: 16, estabelecimento_id: 8, data: '2025-05-26 11:00:00', especialidade: 'Cardiologia',             status: 'Agendado',   sintomas: 'Controle pós-infarto',              resultado: ~, realizado_em: ~ }
+
+    # Solicitadas (sem profissional ainda)
+    - { paciente_id: 7,  profissional_id: ~, estabelecimento_id: 2, data: '2025-05-27 00:00:00', especialidade: 'Neurologia',              status: 'Solicitado', sintomas: 'Formigamento nas pernas, dificuldade de equilíbrio', resultado: ~, realizado_em: ~ }
+    - { paciente_id: 8,  profissional_id: ~, estabelecimento_id: 1, data: '2025-05-28 00:00:00', especialidade: 'Clínica Geral',          status: 'Solicitado', sintomas: 'Tosse, coriza, mal-estar geral',    resultado: ~, realizado_em: ~ }
+    - { paciente_id: 9,  profissional_id: ~, estabelecimento_id: 6, data: '2025-05-29 00:00:00', especialidade: 'Psiquiatria',             status: 'Solicitado', sintomas: 'Tristeza profunda, falta de ânimo', resultado: ~, realizado_em: ~ }
+    - { paciente_id: 10, profissional_id: ~, estabelecimento_id: 3, data: '2025-05-30 00:00:00', especialidade: 'Dermatologia',            status: 'Solicitado', sintomas: 'Urticária, coceira intensa',         resultado: ~, realizado_em: ~ }
+
+    # Canceladas
+    - { paciente_id: 11, profissional_id: 1,  estabelecimento_id: 1, data: '2025-05-13 09:00:00', especialidade: 'Clínica Geral',          status: 'Cancelado',  sintomas: 'Revisão de exames',                resultado: ~, realizado_em: ~ }
+    - { paciente_id: 22, profissional_id: 4,  estabelecimento_id: 2, data: '2025-05-14 13:00:00', especialidade: 'Ortopedia',               status: 'Cancelado',  sintomas: 'Dor no tornozelo',                  resultado: ~, realizado_em: ~ }
+
+    # Pendentes
+    - { paciente_id: 12, profissional_id: 18, estabelecimento_id: 1, data: '2025-05-27 10:00:00', especialidade: 'Cardiologia',             status: 'Pendente',   sintomas: 'Resultado de Holter',               resultado: ~, realizado_em: ~ }
+    - { paciente_id: 14, profissional_id: 9,  estabelecimento_id: 4, data: '2025-05-28 14:00:00', especialidade: 'Medicina de Emergência', status: 'Pendente',   sintomas: 'Dor lombar aguda',                  resultado: ~, realizado_em: ~ }
+    - { paciente_id: 15, profissional_id: 2,  estabelecimento_id: 1, data: '2025-05-29 08:30:00', especialidade: 'Pediatria',               status: 'Pendente',   sintomas: 'Revisão pós-alta hospitalar',        resultado: ~, realizado_em: ~ }
+    - { paciente_id: 16, profissional_id: 5,  estabelecimento_id: 2, data: '2025-05-30 10:00:00', especialidade: 'Neurologia',              status: 'Pendente',   sintomas: 'EEG para epilepsia',                resultado: ~, realizado_em: ~ }

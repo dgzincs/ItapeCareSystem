@@ -50,6 +50,8 @@
         <p class="text-sm text-slate-500 mb-6">Informe seu e-mail cadastrado e enviaremos as instruções para redefinição.</p>
 
         <form method="POST" action="/auth/forgot-password" class="space-y-4">
+            {!! csrf_field() !!}
+            
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">E-mail</label>
                 <input type="email" name="email" required autofocus

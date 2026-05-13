@@ -1,0 +1,33 @@
+timestamps: false
+
+columns:
+  paciente_id:
+    type: integer
+    nullable: false
+  profissional_id:
+    type: integer
+    nullable: true
+  tipo_sanguineo:
+    type: string
+    nullable: true
+  alergias:
+    type: text
+    nullable: true
+  medicamentos:
+    type: text
+    nullable: true
+  observacoes:
+    type: text
+    nullable: true
+  documento_id:
+    type: integer
+    nullable: true
+  editado_de:
+    type: integer
+    nullable: true
+  created_at:
+    type: text
+    nullable: false
+  created_by:
+    type: integer
+    nullable: false

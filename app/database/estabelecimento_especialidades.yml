@@ -1,0 +1,43 @@
+timestamps: false
+
+columns:
+  estabelecimento_id:
+    type: integer
+    nullable: false
+  especialidade_id:
+    type: integer
+    nullable: false
+
+seeds:
+  count: 19
+  truncate: true
+  data:
+    # Estabelecimento 1 — UBS JOAQUIM CORREA: Clínica Geral, Pediatria, Cardiologia
+    - { estabelecimento_id: 1, especialidade_id: 1 }
+    - { estabelecimento_id: 1, especialidade_id: 2 }
+    - { estabelecimento_id: 1, especialidade_id: 3 }
+    # Estabelecimento 2 — HOSPITAL REGIONAL: Cardiologia, Ortopedia, Neurologia, Oncologia
+    - { estabelecimento_id: 2, especialidade_id: 3 }
+    - { estabelecimento_id: 2, especialidade_id: 4 }
+    - { estabelecimento_id: 2, especialidade_id: 5 }
+    - { estabelecimento_id: 2, especialidade_id: 10 }
+    # Estabelecimento 3 — AME: Ginecologia, Dermatologia, Neurologia
+    - { estabelecimento_id: 3, especialidade_id: 6 }
+    - { estabelecimento_id: 3, especialidade_id: 7 }
+    - { estabelecimento_id: 3, especialidade_id: 5 }
+    # Estabelecimento 4 — UPA 24H: Clínica Geral, Medicina de Emergência
+    - { estabelecimento_id: 4, especialidade_id: 1 }
+    - { estabelecimento_id: 4, especialidade_id: 9 }
+    # Estabelecimento 5 — UBS JARDIM EUROPA: Clínica Geral, Pediatria
+    - { estabelecimento_id: 5, especialidade_id: 1 }
+    - { estabelecimento_id: 5, especialidade_id: 2 }
+    # Estabelecimento 6 — CAPS: Psiquiatria
+    - { estabelecimento_id: 6, especialidade_id: 8 }
+    # Estabelecimento 7 — UBS VILA MUTTI: Clínica Geral
+    - { estabelecimento_id: 7, especialidade_id: 1 }
+    # Estabelecimento 8 — CEO: Ortopedia, Cardiologia
+    - { estabelecimento_id: 8, especialidade_id: 4 }
+    - { estabelecimento_id: 8, especialidade_id: 3 }
+    # Estabelecimento 9 — UBS JARDIM ITAPETININGA: Clínica Geral
+    - { estabelecimento_id: 9, especialidade_id: 1 }
+    # Estabelecimento 10 — LABORATÓRIO: sem médicos, sem especialidades

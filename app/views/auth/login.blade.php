@@ -32,6 +32,8 @@
         @endif
 
         <form action="/auth/login" method="POST" class="space-y-5">
+            {!! csrf_field() !!}
+            
 
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1.5" for="email">

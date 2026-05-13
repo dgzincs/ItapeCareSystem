@@ -12,12 +12,6 @@
             <p class="text-sm text-slate-400 mt-0.5">Itapetininga · Cadastro de pacientes · Acesso restrito</p>
             @endif
         </div>
-        @if(($role ?? null) === 'gestor')
-        <button onclick="document.getElementById('modal-create-pac').showModal()"
-            class="px-4 py-2 bg-[#1594df] hover:bg-[#1280c4] text-white text-sm font-medium rounded-lg transition-colors shrink-0">
-            + Novo Paciente
-        </button>
-        @endif
     </div>
 
     {{-- Busca --}}
@@ -135,6 +129,7 @@
                                 <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
                             </div>
                             <form method="POST" action="/pacientes/{{ $p->id }}/update" class="space-y-4">
+            {!! csrf_field() !!}
 
                                 {{-- Identificação --}}
                                 <div>
@@ -147,8 +142,13 @@
                                         </div>
                                         <div>
                                             <label class="block text-xs font-medium text-slate-600 mb-1">CPF</label>
-                                            <input type="text" name="cpf" value="{{ $p->cpf }}"
+                                            @if($p->cpf)
+                                            <p class="px-3 py-2 rounded-lg border border-slate-100 bg-slate-50 text-sm text-slate-500 font-mono">{{ $p->cpf }}</p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Imutável após preenchimento.</p>
+                                            @else
+                                            <input type="text" name="cpf" value=""
                                                 class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                                            @endif
                                         </div>
                                         <div>
                                             <label class="block text-xs font-medium text-slate-600 mb-1">Cartão SUS</label>
@@ -157,8 +157,13 @@
                                         </div>
                                         <div>
                                             <label class="block text-xs font-medium text-slate-600 mb-1">Nascimento</label>
-                                            <input type="date" name="data_nascimento" value="{{ $p->data_nascimento }}"
+                                            @if($p->data_nascimento)
+                                            <p class="px-3 py-2 rounded-lg border border-slate-100 bg-slate-50 text-sm text-slate-500">{{ date('d/m/Y', strtotime($p->data_nascimento)) }}</p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Imutável após preenchimento.</p>
+                                            @else
+                                            <input type="date" name="data_nascimento" value=""
                                                 class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+                                            @endif
                                         </div>
                                         <div>
                                             <label class="block text-xs font-medium text-slate-600 mb-1">Sexo</label>
@@ -290,6 +295,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/pacientes/{{ $p->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -308,14 +314,11 @@
 
 </div>
 
-{{-- Create Modal --}}
-<dialog id="modal-create-pac" class="rounded-2xl shadow-xl p-0 w-full max-w-2xl">
-    <div class="p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-semibold text-neutral-800">Novo Paciente</h3>
-            <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
-        </div>
-        <form method="POST" action="/pacientes/store" enctype="multipart/form-data" class="space-y-4" id="form-pac-create">
+{{-- (create modal removed — pacientes se auto-cadastram em /auth/register) --}}
+@if(false)
+<dialog id="modal-create-pac">
+        <form>
+
 
             {{-- Identificação --}}
             <div>
@@ -497,6 +500,7 @@
         </form>
     </div>
 </dialog>
+@endif
 
 <script>
     // CEP lookup para cadastro de paciente

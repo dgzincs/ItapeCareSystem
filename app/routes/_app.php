@@ -55,7 +55,6 @@ app()->post('/usuarios/{id}/anonimizar',  'AppController@anonimizarUsuario');
 
 // Gerenciamento de usuários (gestor)
 app()->get('/usuarios',              'AppController@usuarios');
-app()->post('/usuarios/store',       'AppController@storeUsuario');
 app()->post('/usuarios/{id}/update', 'AppController@updateUsuario');
 app()->post('/usuarios/{id}/delete', 'AppController@deleteUsuario');
 
@@ -102,12 +101,10 @@ app()->post('/equipaments/{id}/update', 'AppController@updateEquipament');
 app()->post('/equipaments/{id}/delete', 'AppController@deleteEquipament');
 
 // ─── CRUD Profissionais ───────────────────────────────────────────────────────
-app()->post('/profissionais/store',       'AppController@storeProfissional');
 app()->post('/profissionais/{id}/update', 'AppController@updateProfissional');
 app()->post('/profissionais/{id}/delete', 'AppController@deleteProfissional');
 
 // ─── CRUD Pacientes ───────────────────────────────────────────────────────────
-app()->post('/pacientes/store',                      'AppController@storePaciente');
 app()->post('/pacientes/{id}/update',                'AppController@updatePaciente');
 app()->post('/pacientes/{id}/clinico',               'AppController@updateDadosClinicos');
 app()->post('/pacientes/{id}/verificar-identidade',  'AppController@verificarIdentidade');
@@ -117,3 +114,12 @@ app()->post('/pacientes/{id}/delete',                'AppController@deletePacien
 app()->post('/consultas/store',       'AppController@storeConsulta');
 app()->post('/consultas/{id}/update', 'AppController@updateConsulta');
 app()->post('/consultas/{id}/delete', 'AppController@deleteConsulta');
+
+// ─── Registros Clínicos (alergias, medicamentos, observações) ────────────────
+app()->post('/pacientes/{id}/registro-clinico',         'AppController@storeRegistroClinco');
+app()->post('/registros-clinicos/{id}/update',          'AppController@updateRegistroClinco');
+app()->post('/registros-clinicos/{id}/delete',          'AppController@deleteRegistroClinco');
+
+// ─── Evoluções Clínicas ───────────────────────────────────────────────────────
+app()->post('/pacientes/{id}/evolucao',  'AppController@storeEvolucaoClinica');
+app()->post('/evolucoes/{id}/editar',    'AppController@editarEvolucaoClinica');

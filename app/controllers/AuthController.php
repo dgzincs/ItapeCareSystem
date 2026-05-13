@@ -18,6 +18,13 @@ class AuthController extends Controller
 
     public function login()
     {
+        // Validate CSRF
+        $token = $_POST['_csrf'] ?? '';
+        if (!$token || !hash_equals($_SESSION['_csrf'] ?? '', $token)) {
+            \response()->render('auth.login', ['error' => 'Requisição inválida. Recarregue a página e tente novamente.']);
+            return;
+        }
+
         $email    = \request()->get('email');
         $password = \request()->get('password');
 
@@ -32,6 +39,8 @@ class AuthController extends Controller
             \response()->render('auth.login', ['error' => 'E-mail ou senha inválidos.']);
             return;
         }
+
+        session_regenerate_id(true);
 
         $_SESSION['user_id']         = $user->id;
         $_SESSION['user_name']       = $user->name;
@@ -92,6 +101,13 @@ class AuthController extends Controller
     /** Processa o aceite dos termos */
     public function acceptTerms()
     {
+        // Validate CSRF
+        $token = $_POST['_csrf'] ?? '';
+        if (!$token || !hash_equals($_SESSION['_csrf'] ?? '', $token)) {
+            \response()->render('auth.terms', ['forcar' => true, 'error' => 'Requisição inválida. Recarregue a página.']);
+            return;
+        }
+
         \Leaf\Database::connect();
 
         $userId = $_SESSION['user_id'] ?? null;
@@ -145,6 +161,13 @@ class AuthController extends Controller
 
     public function forgotPassword()
     {
+        // Validate CSRF
+        $token = $_POST['_csrf'] ?? '';
+        if (!$token || !hash_equals($_SESSION['_csrf'] ?? '', $token)) {
+            \response()->render('auth.forgot-password', ['error' => 'Requisição inválida. Recarregue a página.']);
+            return;
+        }
+
         \Leaf\Database::connect();
         $email = trim(\request()->get('email') ?? '');
 
@@ -200,6 +223,13 @@ class AuthController extends Controller
 
     public function resetPassword()
     {
+        // Validate CSRF
+        $csrfToken = $_POST['_csrf'] ?? '';
+        if (!$csrfToken || !hash_equals($_SESSION['_csrf'] ?? '', $csrfToken)) {
+            \response()->render('auth.reset-password', ['error' => 'Requisição inválida. Recarregue a página.', 'token' => $_POST['token'] ?? '']);
+            return;
+        }
+
         \Leaf\Database::connect();
         $token   = \request()->get('token')    ?? '';
         $nova    = \request()->get('password') ?? '';
@@ -248,11 +278,22 @@ class AuthController extends Controller
             \redirect('/'); exit;
         }
 
-        \response()->render('auth.register');
+        \Leaf\Database::connect();
+        $especialidades   = Capsule::select("SELECT id, nome FROM especialidades WHERE nome != 'teste' ORDER BY nome");
+        $estabelecimentos = Capsule::select("SELECT id, nome FROM estabelecimentos ORDER BY nome");
+
+        \response()->render('auth.register', compact('especialidades', 'estabelecimentos'));
     }
 
     public function register()
     {
+        // Validate CSRF
+        $token = $_POST['_csrf'] ?? '';
+        if (!$token || !hash_equals($_SESSION['_csrf'] ?? '', $token)) {
+            \response()->render('auth.register', ['error' => 'Requisição inválida. Recarregue a página e tente novamente.']);
+            return;
+        }
+
         \Leaf\Database::connect();
 
         $role  = \request()->get('role');
@@ -264,17 +305,26 @@ class AuthController extends Controller
         $crm   = trim(\request()->get('crm') ?? '');
 
         $old = [
-            'name'            => $name,
-            'email'           => $email,
-            'cpf'             => \request()->get('cpf'),
-            'role'            => $role,
-            'data_nascimento' => \request()->get('data_nascimento'),
-            'sexo'            => \request()->get('sexo'),
-            'crm'             => $crm,
+            'name'               => $name,
+            'email'              => $email,
+            'cpf'                => \request()->get('cpf'),
+            'role'               => $role,
+            'data_nascimento'    => \request()->get('data_nascimento'),
+            'sexo'               => \request()->get('sexo'),
+            'crm'                => $crm,
+            'old_especialidades' => $_POST['especialidades'] ?? [],
+            'old_estabelecimentos' => $_POST['estabelecimentos'] ?? [],
         ];
 
         $fail = function (string $msg) use ($old) {
-            \response()->render('auth.register', array_merge($old, ['error' => $msg]));
+            \Leaf\Database::connect();
+            $especialidades   = Capsule::select("SELECT id, nome FROM especialidades WHERE nome != 'teste' ORDER BY nome");
+            $estabelecimentos = Capsule::select("SELECT id, nome FROM estabelecimentos ORDER BY nome");
+            \response()->render('auth.register', array_merge($old, [
+                'error'           => $msg,
+                'especialidades'  => $especialidades,
+                'estabelecimentos' => $estabelecimentos,
+            ]));
         };
 
         // ── Validações básicas ──────────────────────────────────────────────────
@@ -375,9 +425,58 @@ class AuthController extends Controller
             $profissionalId = null;
 
         } else {
-            $profRow        = Capsule::selectOne("SELECT id FROM profissionais WHERE cpf = ? LIMIT 1", [$cpf]);
-            $profissionalId = $profRow ? $profRow->id : null;
+            // Rejeitar se CPF já cadastrado em profissionais
+            $profRow = Capsule::selectOne("SELECT id FROM profissionais WHERE cpf = ? LIMIT 1", [$cpf]);
+            if ($profRow) {
+                $fail('Este CPF já está cadastrado no sistema como profissional de saúde. Caso seja você, entre em contato com a administração.');
+                return;
+            }
 
+            $especialidadesIds  = array_map('intval', array_filter($_POST['especialidades'] ?? [], 'is_numeric'));
+            $estabelecimentosIds = array_map('intval', array_filter($_POST['estabelecimentos'] ?? [], 'is_numeric'));
+
+            if (empty($especialidadesIds)) {
+                $fail('Selecione pelo menos uma especialidade.');
+                return;
+            }
+            if (empty($estabelecimentosIds)) {
+                $fail('Selecione pelo menos um estabelecimento de atuação.');
+                return;
+            }
+
+            // Especialidade principal (nome) para a coluna desnormalizada
+            $espNome = Capsule::selectOne("SELECT nome FROM especialidades WHERE id = ? LIMIT 1", [$especialidadesIds[0]]);
+            $espPrincipal = $espNome ? $espNome->nome : 'Clínica Geral';
+            $estPrincipal = $estabelecimentosIds[0];
+
+            // Criar profissional
+            Capsule::statement(
+                "INSERT INTO profissionais (nome, cpf, crm, especialidade, estabelecimento_id, ativo) VALUES (?, ?, ?, ?, ?, 1)",
+                [$name, $cpf, $crm, $espPrincipal, $estPrincipal]
+            );
+            $profissionalId = (int) Capsule::getPdo()->lastInsertId();
+
+            // Pivôs de especialidades
+            foreach ($especialidadesIds as $espId) {
+                try {
+                    Capsule::statement(
+                        "INSERT OR IGNORE INTO profissional_especialidades (profissional_id, especialidade_id) VALUES (?, ?)",
+                        [$profissionalId, $espId]
+                    );
+                } catch (\Exception $e) {}
+            }
+
+            // Pivôs de estabelecimentos
+            foreach ($estabelecimentosIds as $estId) {
+                try {
+                    Capsule::statement(
+                        "INSERT OR IGNORE INTO profissional_estabelecimentos (profissional_id, estabelecimento_id, ativo) VALUES (?, ?, 1)",
+                        [$profissionalId, $estId]
+                    );
+                } catch (\Exception $e) {}
+            }
+
+            // Criar usuário
             Capsule::statement(
                 "INSERT INTO users (name, email, cpf, crm, password, role, profissional_id, terms_accepted_at,
                     consent_dados_basicos_at, consent_dados_saude_at, consent_compartilhamento_at)
@@ -385,17 +484,13 @@ class AuthController extends Controller
                 [$name, $email, $cpf, $crm, $hashed, $profissionalId,
                  $termsAt, $termsAt, $termsAt, $termsAt]
             );
-            $userId     = Capsule::getPdo()->lastInsertId();
+            $userId     = (int) Capsule::getPdo()->lastInsertId();
             $pacienteId = null;
-
-            if ($profissionalId) {
-                try {
-                    Capsule::statement("UPDATE profissionais SET user_id = ? WHERE id = ?", [$userId, $profissionalId]);
-                } catch (\Exception $e) {}
-            }
         }
 
         // ── Iniciar sessão ─────────────────────────────────────────────────────
+        session_regenerate_id(true);
+
         $_SESSION['user_id']         = $userId;
         $_SESSION['user_name']       = $name;
         $_SESSION['user_role']       = $role;

@@ -15,6 +15,25 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+if (!function_exists('csrf_token')) {
+    /** Gera (ou retorna) o token CSRF da sessão atual */
+    function csrf_token(): string
+    {
+        if (empty($_SESSION['_csrf'])) {
+            $_SESSION['_csrf'] = bin2hex(random_bytes(32));
+        }
+        return $_SESSION['_csrf'];
+    }
+}
+
+if (!function_exists('csrf_field')) {
+    /** Retorna o campo hidden HTML com o token CSRF */
+    function csrf_field(): string
+    {
+        return '<input type="hidden" name="_csrf" value="' . htmlspecialchars(csrf_token(), ENT_QUOTES) . '">';
+    }
+}
+
 if (!function_exists('session')) {
     /**
      * Simple session helper — gets or sets values in $_SESSION.

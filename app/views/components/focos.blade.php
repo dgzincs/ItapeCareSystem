@@ -107,6 +107,7 @@
                             <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
                         </div>
                         <form method="POST" action="/focos/{{ $f->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
 
                             {{-- Campos ocultos com lat/lng (preenchidos pelo JS) --}}
                             <input type="hidden" name="lat" id="edit-foco-lat-{{ $f->id }}" value="{{ $f->lat }}">
@@ -180,6 +181,7 @@
                         <button type="button" onclick="this.closest('dialog').close()"
                             class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                         <form method="POST" action="/focos/{{ $f->id }}/delete">
+            {!! csrf_field() !!}
                             <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                         </form>
                     </div>
@@ -203,6 +205,7 @@
     <div class="p-6">
         <h3 class="text-base font-semibold text-neutral-800 mb-4">Registrar Novo Foco</h3>
         <form method="POST" action="/focos/store" class="space-y-4" id="form-foco">
+            {!! csrf_field() !!}
 
             {{-- CEP com auto-preenchimento --}}
             <div>

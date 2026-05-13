@@ -1,0 +1,21 @@
+timestamps: false
+
+columns:
+  nome:
+    type: string
+    unique: true
+
+seeds:
+  count: 10
+  truncate: true
+  data:
+    - { nome: 'Clínica Geral' }
+    - { nome: 'Pediatria' }
+    - { nome: 'Cardiologia' }
+    - { nome: 'Ortopedia' }
+    - { nome: 'Neurologia' }
+    - { nome: 'Ginecologia' }
+    - { nome: 'Dermatologia' }
+    - { nome: 'Psiquiatria' }
+    - { nome: 'Medicina de Emergência' }
+    - { nome: 'Oncologia' }

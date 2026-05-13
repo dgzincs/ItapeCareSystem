@@ -123,6 +123,8 @@
     {{-- Formulário de aceite --}}
     <div class="mt-6 bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
         <form method="POST" action="/auth/terms/accept">
+            {!! csrf_field() !!}
+            
 
             @if(isset($error))
             <div class="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-100 text-red-600 text-sm">{{ $error }}</div>
@@ -172,6 +174,7 @@
                     Aceitar e continuar
                 </button>
                 <form method="POST" action="/auth/logout" class="contents">
+            {!! csrf_field() !!}
                     <button type="submit"
                         class="px-5 py-2.5 border border-slate-200 text-slate-600 text-sm rounded-lg hover:bg-slate-50 transition-colors">
                         Sair

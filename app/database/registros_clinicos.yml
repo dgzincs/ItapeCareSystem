@@ -1,0 +1,18 @@
+timestamps: false
+
+columns:
+  paciente_id:
+    type: integer
+    nullable: false
+  tipo:
+    type: string
+    nullable: false
+  descricao:
+    type: text
+    nullable: false
+  profissional_id:
+    type: integer
+    nullable: true
+  created_at:
+    type: text
+    nullable: false

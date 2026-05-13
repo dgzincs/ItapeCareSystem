@@ -1,0 +1,34 @@
+timestamps: false
+
+columns:
+  profissional_id:
+    type: integer
+    nullable: false
+  especialidade_id:
+    type: integer
+    nullable: false
+
+seeds:
+  count: 20
+  truncate: true
+  data:
+    - { profissional_id: 1,  especialidade_id: 1  }  # Dr. Carlos Eduardo Mendes   → Clínica Geral
+    - { profissional_id: 2,  especialidade_id: 2  }  # Dra. Ana Paula Ferreira      → Pediatria
+    - { profissional_id: 3,  especialidade_id: 3  }  # Dr. Roberto Silva Santos     → Cardiologia
+    - { profissional_id: 4,  especialidade_id: 4  }  # Dra. Márcia Oliveira Lima    → Ortopedia
+    - { profissional_id: 5,  especialidade_id: 5  }  # Dr. Paulo Henrique Souza     → Neurologia
+    - { profissional_id: 6,  especialidade_id: 6  }  # Dra. Fernanda Costa Alves    → Ginecologia
+    - { profissional_id: 7,  especialidade_id: 7  }  # Dr. Marcos Vinícius Rocha    → Dermatologia
+    - { profissional_id: 8,  especialidade_id: 1  }  # Dra. Juliana Martins Pereira → Clínica Geral
+    - { profissional_id: 9,  especialidade_id: 9  }  # Dr. Ricardo Almeida Neto     → Medicina de Emergência
+    - { profissional_id: 10, especialidade_id: 1  }  # Dra. Camila Rodrigues Torres → Clínica Geral
+    - { profissional_id: 11, especialidade_id: 2  }  # Dr. André Luiz Campos        → Pediatria
+    - { profissional_id: 12, especialidade_id: 8  }  # Dra. Patrícia Moreira Dias   → Psiquiatria
+    - { profissional_id: 13, especialidade_id: 1  }  # Dra. Larissa Santos Cruz     → Clínica Geral
+    - { profissional_id: 14, especialidade_id: 1  }  # Dr. Thiago Barbosa Lima      → Clínica Geral
+    - { profissional_id: 15, especialidade_id: 4  }  # Dra. Renata Carvalho Vieira  → Ortopedia
+    - { profissional_id: 16, especialidade_id: 3  }  # Dr. Leandro Freitas Mota     → Cardiologia
+    - { profissional_id: 17, especialidade_id: 1  }  # Dra. Simone Araújo Lopes     → Clínica Geral
+    - { profissional_id: 18, especialidade_id: 3  }  # Dr. Eduardo Pires Monteiro   → Cardiologia
+    - { profissional_id: 19, especialidade_id: 10 }  # Dra. Cristiane Nunes Faria   → Oncologia
+    - { profissional_id: 20, especialidade_id: 5  }  # Dr. Bruno Alves Teixeira     → Neurologia

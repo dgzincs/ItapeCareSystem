@@ -200,6 +200,7 @@
         </div>
         <p class="text-xs text-slate-500 mb-4">Informe o percentual de cobertura vacinal atual do município. Este valor é atualizado manualmente com base nos dados do PNI/DATASUS.</p>
         <form method="POST" action="/configuracoes/vacinacao" class="space-y-4">
+            {!! csrf_field() !!}
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Cobertura (%)</label>
                 <input type="number" name="valor" value="{{ $coberturaVacinacao }}" min="0" max="100" step="0.1" required

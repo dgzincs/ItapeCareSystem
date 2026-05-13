@@ -107,6 +107,7 @@
                 <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
             </div>
             <form method="POST" action="/especialidades/{{ $esp->id }}/update" class="space-y-3">
+            {!! csrf_field() !!}
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
                     <input type="text" name="nome" value="{{ $esp->nome }}" required
@@ -131,6 +132,7 @@
             <button type="button" onclick="this.closest('dialog').close()"
                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
             <form method="POST" action="/especialidades/{{ $esp->id }}/delete">
+            {!! csrf_field() !!}
                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
             </form>
         </div>
@@ -163,6 +165,7 @@
             <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
         </div>
         <form method="POST" action="/especialidades/store" class="space-y-3">
+            {!! csrf_field() !!}
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
                 <input type="text" name="nome" required placeholder="Ex: Cardiologia"

@@ -13,7 +13,11 @@
         <div class="flex-1">
             <h1 class="text-2xl font-bold text-neutral-900 tracking-tight">{{ $profissional->nome }}</h1>
             <div class="flex items-center gap-3 mt-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700">{{ $profissional->especialidade }}</span>
+                @foreach(explode(',', $profissional->especialidades_lista ?? $profissional->especialidade ?? '') as $esp)
+                @if(trim($esp))
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700">{{ trim($esp) }}</span>
+                @endif
+                @endforeach
                 @if($profissional->cbo)
                 <span class="text-xs text-slate-400 font-mono">CBO {{ $profissional->cbo }}</span>
                 @endif
@@ -27,30 +31,21 @@
         </div>
     </div>
 
-    {{-- Unidade de atuação --}}
-    @if($profissional->estabelecimento)
+    {{-- Unidades de atuação --}}
+    @if($profissional->estabelecimentos_lista)
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
-        <h2 class="text-sm font-semibold text-slate-700 mb-4 flex items-center gap-2">
+        <h2 class="text-sm font-semibold text-slate-700 mb-3 flex items-center gap-2">
             <svg class="size-4 text-[#1594df]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
             </svg>
-            Unidade de Atuação
+            Unidades de Atuação
         </h2>
-        <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-                <a href="/establishments/{{ $profissional->estab_id }}" class="text-base font-semibold text-[#1594df] hover:underline">
-                    {{ $profissional->estabelecimento }}
-                </a>
-                @if($profissional->estab_bairro)
-                <p class="text-xs text-slate-400 mt-0.5">{{ $profissional->estab_bairro }}</p>
-                @endif
-                @if($profissional->horario_funcionamento)
-                <p class="text-xs text-slate-500 mt-2 whitespace-pre-line">{{ $profissional->horario_funcionamento }}</p>
-                @endif
-            </div>
-            @if($profissional->estab_telefone)
-            <p class="text-sm text-slate-600">{{ $profissional->estab_telefone }}</p>
+        <div class="flex flex-wrap gap-2">
+            @foreach(explode(',', $profissional->estabelecimentos_lista) as $estabNome)
+            @if(trim($estabNome))
+            <span class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">{{ trim($estabNome) }}</span>
             @endif
+            @endforeach
         </div>
     </div>
     @endif

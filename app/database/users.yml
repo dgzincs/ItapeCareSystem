@@ -9,9 +9,18 @@ columns:
     type: timestamp
     nullable: true
   password: string
+  cpf:
+    type: string
+    nullable: true
+  crm:
+    type: string
+    nullable: true
   role:
     type: string
     default: 'gestor'
+  profissional_id:
+    type: integer
+    nullable: true
   paciente_id:
     type: integer
     nullable: true

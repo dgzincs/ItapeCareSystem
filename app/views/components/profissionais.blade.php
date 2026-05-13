@@ -8,12 +8,6 @@
             <h1 class="text-xl md:text-2xl font-bold text-neutral-900 tracking-tight">Profissionais de Saúde</h1>
             <p class="text-sm text-slate-400 mt-0.5">Itapetininga · Equipe cadastrada nas unidades</p>
         </div>
-        @if(($sessionRole ?? null) === 'gestor')
-        <button onclick="document.getElementById('modal-create-prof').showModal()"
-            class="px-4 py-2 bg-[#1594df] hover:bg-[#1280c4] text-white text-sm font-medium rounded-lg transition-colors shrink-0">
-            + Novo Profissional
-        </button>
-        @endif
     </div>
 
     {{-- Filtros --}}
@@ -104,63 +98,61 @@
                     </tr>
 
                     @if(($sessionRole ?? null) === 'gestor')
-                    <dialog id="modal-edit-prof-{{ $p->id }}" class="rounded-2xl shadow-xl p-0 w-full max-w-md">
-                        <div class="p-6">
-                            <h3 class="text-base font-semibold text-neutral-800 mb-4">Editar Profissional</h3>
-                            <form method="POST" action="/profissionais/{{ $p->id }}/update" class="space-y-3">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div class="col-span-2">
-                                        <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
-                                        <input type="text" name="nome" value="{{ $p->nome }}" required
-                                            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                    </div>
-                                    <div class="col-span-2">
-                                        <label class="block text-xs font-medium text-slate-600 mb-1">CPF</label>
-                                        <input type="text" name="cpf" value="{{ $p->cpf ? preg_replace('/(\d{3})(\d{3})(\d{3})(\d{2})/', '$1.$2.$3-$4', $p->cpf) : '' }}"
-                                            placeholder="000.000.000-00" maxlength="14"
-                                            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 cpf-mask">
-                                        @if($p->cpf)
-                                        @php $userVinculado = null; /* verificado no controller */ @endphp
-                                        <p class="text-[10px] text-slate-400 mt-0.5">Salvar com CPF vincula automaticamente ao usuário médico com o mesmo CPF.</p>
-                                        @else
-                                        <p class="text-[10px] text-slate-400 mt-0.5">Informe o CPF para vincular automaticamente ao usuário médico.</p>
-                                        @endif
-                                    </div>
-                                </div>
+                    @php
+                        $pEspIds   = $profEspIds[$p->id]   ?? [];
+                        $pEstabIds = $profEstabIds[$p->id] ?? [];
+                    @endphp
+                    <dialog id="modal-edit-prof-{{ $p->id }}" class="rounded-2xl shadow-xl p-0 w-full max-w-lg">
+                        <div class="p-6 max-h-[90vh] overflow-y-auto">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-semibold text-neutral-800">Editar Profissional</h3>
+                                <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">
+                                <span class="font-medium text-slate-600">{{ $p->nome }}</span> —
+                                dados pessoais só podem ser alterados pelo próprio profissional em seu perfil.
+                            </p>
+                            <form method="POST" action="/profissionais/{{ $p->id }}/update" class="space-y-4">
+                                {!! csrf_field() !!}
+
+                                {{-- Especialidades (pivot) --}}
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">Estabelecimento</label>
-                                    <select name="estabelecimento_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                        @foreach($estabelecimentos as $e)
-                                        <option value="{{ $e->id }}" {{ $p->estabelecimento_id == $e->id ? 'selected' : '' }}>{{ $e->nome }}</option>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1.5">Especialidades *</label>
+                                    <div class="border border-slate-200 rounded-lg p-3 max-h-40 overflow-y-auto space-y-1.5 bg-slate-50">
+                                        @foreach($especialidadesLista as $esp)
+                                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white rounded px-1 py-0.5">
+                                            <input type="checkbox" name="especialidades[]" value="{{ $esp->id }}"
+                                                {{ in_array($esp->id, $pEspIds) ? 'checked' : '' }}
+                                                class="rounded border-slate-300 text-[#1594df] focus:ring-[#1594df]/30">
+                                            <span class="text-xs text-slate-700">{{ $esp->nome }}</span>
+                                        </label>
                                         @endforeach
-                                    </select>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Selecione ao menos uma especialidade.</p>
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-medium text-slate-600 mb-1">CNS</label>
-                                        <input type="text" name="cns" value="{{ $p->cns }}"
-                                            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
+
+                                {{-- Estabelecimentos (pivot) --}}
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1.5">Estabelecimentos *</label>
+                                    <div class="border border-slate-200 rounded-lg p-3 max-h-36 overflow-y-auto space-y-1.5 bg-slate-50">
+                                        @foreach($estabelecimentos as $e)
+                                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white rounded px-1 py-0.5">
+                                            <input type="checkbox" name="estabelecimentos[]" value="{{ $e->id }}"
+                                                {{ in_array($e->id, $pEstabIds) ? 'checked' : '' }}
+                                                class="rounded border-slate-300 text-[#1594df] focus:ring-[#1594df]/30">
+                                            <span class="text-xs text-slate-700">{{ $e->nome }}</span>
+                                        </label>
+                                        @endforeach
                                     </div>
-                                    <div>
-                                        <label class="block text-xs font-medium text-slate-600 mb-1">CBO</label>
-                                        <input type="text" name="cbo" value="{{ $p->cbo }}"
-                                            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                    </div>
-                                    <div class="col-span-2">
-                                        <label class="block text-xs font-medium text-slate-600 mb-1">Especialidade *</label>
-                                        <select name="especialidade" required class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                            <option value="">— Selecione —</option>
-                                            @foreach($especialidadesLista as $esp)
-                                            <option value="{{ $esp->nome }}" {{ $p->especialidade === $esp->nome ? 'selected' : '' }}>{{ $esp->nome }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <input type="checkbox" name="ativo" id="ativo-edit-{{ $p->id }}" {{ $p->ativo ? 'checked' : '' }}
-                                            class="rounded border-slate-300">
-                                        <label for="ativo-edit-{{ $p->id }}" class="text-xs text-slate-600">Ativo</label>
-                                    </div>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Selecione ao menos um estabelecimento.</p>
                                 </div>
+
+                                <div class="flex items-center gap-2">
+                                    <input type="checkbox" name="ativo" id="ativo-edit-{{ $p->id }}" {{ $p->ativo ? 'checked' : '' }}
+                                        class="rounded border-slate-300">
+                                    <label for="ativo-edit-{{ $p->id }}" class="text-xs text-slate-600">Ativo</label>
+                                </div>
+
                                 <div class="flex justify-end gap-3 pt-2">
                                     <button type="button" onclick="this.closest('dialog').close()"
                                         class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
@@ -178,6 +170,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/profissionais/{{ $p->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -195,79 +188,6 @@
 
 </div>
 
-@if(($sessionRole ?? null) === 'gestor')
-<dialog id="modal-create-prof" class="rounded-2xl shadow-xl p-0 w-full max-w-md">
-    <div class="p-6">
-        <h3 class="text-base font-semibold text-neutral-800 mb-4">Novo Profissional</h3>
-        <form method="POST" action="/profissionais/store" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="col-span-2">
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
-                    <input type="text" name="nome" required placeholder="Nome completo"
-                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                </div>
-                <div class="col-span-2">
-                    <label class="block text-xs font-medium text-slate-600 mb-1">CPF</label>
-                    <input type="text" name="cpf" placeholder="000.000.000-00" maxlength="14"
-                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 cpf-mask">
-                    <p class="text-[10px] text-slate-400 mt-0.5">Se houver um usuário médico com o mesmo CPF, o vínculo será feito automaticamente.</p>
-                </div>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Estabelecimento</label>
-                <select name="estabelecimento_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                    @foreach($estabelecimentos as $e)
-                    <option value="{{ $e->id }}">{{ $e->nome }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">CNS</label>
-                    <input type="text" name="cns"
-                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">CBO</label>
-                    <input type="text" name="cbo"
-                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                </div>
-                <div class="col-span-2">
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Especialidade *</label>
-                    <select name="especialidade" required class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                        <option value="">— Selecione —</option>
-                        @foreach($especialidadesLista as $esp)
-                        <option value="{{ $esp->nome }}">{{ $esp->nome }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="flex items-center gap-2">
-                    <input type="checkbox" name="ativo" id="ativo-create" checked class="rounded border-slate-300">
-                    <label for="ativo-create" class="text-xs text-slate-600">Ativo</label>
-                </div>
-            </div>
-            <div class="flex justify-end gap-3 pt-2">
-                <button type="button" onclick="this.closest('dialog').close()"
-                    class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
-                <button type="submit"
-                    class="px-4 py-2 text-sm font-medium text-white bg-[#1594df] hover:bg-[#1280c4] rounded-lg">Salvar</button>
-            </div>
-        </form>
-    </div>
-</dialog>
-@endif
 
-<script>
-function mascaraCpf(v) {
-    return v.replace(/\D/g, '')
-            .replace(/(\d{3})(\d)/, '$1.$2')
-            .replace(/(\d{3})(\d)/, '$1.$2')
-            .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
-            .substring(0, 14);
-}
-document.querySelectorAll('.cpf-mask').forEach(function(el) {
-    el.addEventListener('input', function() { this.value = mascaraCpf(this.value); });
-});
-</script>
 
 @endsection

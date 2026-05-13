@@ -31,6 +31,8 @@
         <p class="text-sm text-slate-500 mb-6">Escolha uma senha forte com pelo menos 8 caracteres.</p>
 
         <form method="POST" action="/auth/reset-password" class="space-y-4">
+            {!! csrf_field() !!}
+            
             <input type="hidden" name="token" value="{{ $token ?? '' }}">
 
             <div>

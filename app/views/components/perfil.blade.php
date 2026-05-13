@@ -58,6 +58,7 @@
     <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
         <h2 class="text-base font-semibold text-neutral-800 mb-4">Trocar senha</h2>
         <form method="POST" action="/perfil/senha" class="space-y-4">
+            {!! csrf_field() !!}
             <div>
                 <label class="block text-xs text-slate-500 mb-1">Senha atual</label>
                 <input type="password" name="senha_atual" required
@@ -113,6 +114,7 @@
         <p class="text-sm text-slate-500 mb-1">Ao confirmar, sua solicitação será enviada ao gestor para análise.</p>
         <p class="text-xs text-slate-400 mb-4">Dados obrigatórios por lei (ex: prontuário médico) serão anonimizados, não apagados completamente, conforme a Lei CFM 1.638/2002.</p>
         <form method="POST" action="/perfil/solicitar-exclusao" class="space-y-3">
+            {!! csrf_field() !!}
             <textarea name="motivo" rows="3" placeholder="Motivo da solicitação (opcional)"
                 class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-300 resize-none"></textarea>
             <div class="flex justify-end gap-3">

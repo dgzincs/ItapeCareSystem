@@ -8,10 +8,6 @@
             <h1 class="text-xl md:text-2xl font-bold text-neutral-900 tracking-tight">Usuários do Sistema</h1>
             <p class="text-sm text-slate-400 mt-0.5">Gestores, médicos e pacientes com acesso ao ItapeCare</p>
         </div>
-        <button onclick="document.getElementById('modal-create-user').showModal()"
-            class="px-4 py-2 bg-[#1594df] hover:bg-[#1280c4] text-white text-sm font-medium rounded-lg transition-colors shrink-0">
-            + Novo Usuário
-        </button>
     </div>
 
     {{-- Resumo por papel --}}
@@ -116,24 +112,7 @@
                                 <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
                             </div>
                             <form method="POST" action="/usuarios/{{ $u->id }}/update" class="space-y-3">
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
-                                    <input type="text" name="name" value="{{ $u->name }}" required
-                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">E-mail *</label>
-                                    <input type="email" name="email" value="{{ $u->email }}" required
-                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">CPF</label>
-                                    <input type="text" name="cpf"
-                                        value="{{ $u->cpf ? preg_replace('/(\d{3})(\d{3})(\d{3})(\d{2})/', '$1.$2.$3-$4', $u->cpf) : '' }}"
-                                        placeholder="000.000.000-00" maxlength="14"
-                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 cpf-mask">
-                                    <p class="text-[10px] text-slate-400 mt-0.5">Médico com CPF é vinculado automaticamente ao profissional correspondente.</p>
-                                </div>
+                                {!! csrf_field() !!}
                                 <div>
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Papel</label>
                                     <select name="role" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
@@ -164,11 +143,6 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">Nova senha <span class="text-slate-400">(deixe vazio para não alterar)</span></label>
-                                    <input type="password" name="password" placeholder="••••••••"
-                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                                </div>
                                 <div class="flex justify-end gap-3 pt-2">
                                     <button type="button" onclick="this.closest('dialog').close()"
                                         class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
@@ -195,6 +169,7 @@
                                 <button type="button" onclick="this.closest('dialog').close()"
                                     class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                                 <form method="POST" action="/usuarios/{{ $u->id }}/anonimizar">
+            {!! csrf_field() !!}
                                     <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 rounded-lg">Anonimizar</button>
                                 </form>
                             </div>
@@ -210,6 +185,7 @@
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
                             <form method="POST" action="/usuarios/{{ $u->id }}/delete">
+            {!! csrf_field() !!}
                                 <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg">Excluir</button>
                             </form>
                         </div>
@@ -225,71 +201,6 @@
 
 </div>
 
-{{-- Create Modal --}}
-<dialog id="modal-create-user" class="rounded-2xl shadow-xl p-0 w-full max-w-md">
-    <div class="p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-semibold text-neutral-800">Novo Usuário</h3>
-            <button type="button" onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
-        </div>
-        <form method="POST" action="/usuarios/store" class="space-y-3">
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Nome *</label>
-                <input type="text" name="name" required placeholder="Nome completo"
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">E-mail *</label>
-                <input type="email" name="email" required placeholder="usuario@exemplo.com"
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">CPF</label>
-                <input type="text" name="cpf" placeholder="000.000.000-00" maxlength="14"
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30 cpf-mask">
-                <p class="text-[10px] text-slate-400 mt-0.5">Médico com CPF é vinculado automaticamente ao profissional correspondente.</p>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Papel *</label>
-                <select name="role" required class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                    <option value="paciente">Paciente</option>
-                    <option value="medico">Médico</option>
-                    <option value="gestor">Gestor</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Vínculo com Profissional (se Médico)</label>
-                <select name="profissional_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                    <option value="">— Nenhum —</option>
-                    @foreach($profissionaisLista as $pr)
-                    <option value="{{ $pr->id }}">{{ $pr->nome }} ({{ $pr->especialidade }})</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Vínculo com Paciente (se Paciente)</label>
-                <select name="paciente_id" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                    <option value="">— Nenhum —</option>
-                    @foreach($pacientesLista as $pac)
-                    <option value="{{ $pac->id }}">{{ $pac->nome }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Senha *</label>
-                <input type="password" name="password" required placeholder="••••••••"
-                    class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1594df]/30">
-                <p class="text-xs text-slate-400 mt-1">Padrão sugerido: itapecare123</p>
-            </div>
-            <div class="flex justify-end gap-3 pt-2">
-                <button type="button" onclick="this.closest('dialog').close()"
-                    class="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50">Cancelar</button>
-                <button type="submit"
-                    class="px-4 py-2 text-sm font-medium text-white bg-[#1594df] hover:bg-[#1280c4] rounded-lg">Criar</button>
-            </div>
-        </form>
-    </div>
-</dialog>
 
 <script>
 function mascaraCpf(v) {
